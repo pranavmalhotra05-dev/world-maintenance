@@ -146,6 +146,7 @@
       if (h && this.selHouse === h && (!p || this.selPools.has(p))) { h = null; p = null; }
       this.selHouse = h; this.selPools = new Set(h ? this._poolsOf(h) : []); if (p) this.selPools.add(p);
       this.sel = p && p.akind === "pools" ? p : [...this.selPools].find((q) => q.akind === "pools") || null;
+      this._photo(p || [...this.selPools][0] || null);
       this._dirty(); this._render(); this.onUpdate();
     }
     // LiDAR ground arrives after the pools: keep trying until every drawn pool and house sits on measured ground
@@ -248,6 +249,46 @@
         `<br><span class="s">NAIP aerial photos (public domain) · state = photo day only · click to light its house${o.parcel ? " and lot" : ""}</span></div>` };
     }
 
+    // Photo card: public-domain NAIP aerial photos of the clicked pool, every year on record, cropped on demand by Planetary Computer
+    async _photo(p) {
+      let card = document.getElementById("paPhoto");
+      if (!p) { if (card) card.hidden = true; this._ph = null; return; }
+      if (!card) {
+        card = document.createElement("div"); card.id = "paPhoto";
+        card.style.cssText = "position:fixed;right:12px;bottom:34px;z-index:60;width:344px;padding:10px;background:rgba(8,10,14,.94);border:1px solid #2a3140;border-radius:6px;font:12px/1.4 var(--f-mono,monospace);color:#cfd6e4;box-shadow:0 6px 24px #000a";
+        document.body.appendChild(card);
+        card.addEventListener("click", (e) => { const b = e.target.closest("[data-phy]"); if (b && this._ph) { this._ph.cur = b.dataset.phy; this._photoDraw(); } if (e.target.closest("[data-phx]")) { card.hidden = true; } });
+      }
+      const c = p.centre || p.ring.reduce((a, q) => [a[0] + q[0] / p.ring.length, a[1] + q[1] / p.ring.length], [0, 0]);
+      const H = 20, dy = H / 110540, dx = H / (111320 * Math.cos(c[1] * Math.PI / 180)), bb = [c[0] - dx, c[1] - dy, c[0] + dx, c[1] + dy];
+      const ph = this._ph = { p, bb, years: null, cur: null, err: "" }; card.hidden = false; this._photoDraw();
+      try {
+        const r = await fetch("https://planetarycomputer.microsoft.com/api/stac/v1/search", { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ collections: ["naip"], intersects: { type: "Point", coordinates: c }, limit: 50 }) });
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        const j = await r.json(), by = {};
+        for (const f of j.features || []) { const y = String(f.properties.datetime || "").slice(0, 4); if (y && (!by[y] || f.properties.datetime > by[y].d)) by[y] = { id: f.id, d: f.properties.datetime.slice(0, 10) }; }
+        ph.years = Object.keys(by).sort().reverse().map((y) => ({ y, ...by[y] })); ph.cur = ph.years.length ? ph.years[0].y : null;
+      } catch (e) { ph.err = e.message; }
+      if (this._ph === ph) this._photoDraw();
+    }
+    _photoDraw() {
+      const card = document.getElementById("paPhoto"), ph = this._ph; if (!card || !ph) return;
+      const p = ph.p, st = pState(p), S = 320, [w, s, e, n] = ph.bb;
+      const pts = p.ring.map(([x, y]) => `${((x - w) / (e - w) * S).toFixed(1)},${((n - y) / (n - s) * S).toFixed(1)}`).join(" ");
+      const cur = ph.years && ph.years.find((x) => x.y === ph.cur);
+      const src = cur ? `https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/${w.toFixed(7)},${s.toFixed(7)},${e.toFixed(7)},${n.toFixed(7)}/${S}x${S}.png?collection=naip&item=${encodeURIComponent(cur.id)}&assets=image&asset_bidx=image%7C1%2C2%2C3` : "";
+      const yst = (y) => (p.states || {})["naip_" + y];
+      card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>Pool photo${st ? ` · <span style="color:rgb(${col(st)})">${esc((ST[st] || [0, st])[1])}</span>` : ""}</b>` +
+        `<span data-phx style="cursor:pointer;padding:0 4px;color:#8a93a6">✕</span></div>` +
+        `<div style="position:relative;width:${S}px;height:${S}px;background:#111;margin:0 auto">` +
+        (src ? `<img src="${src}" width="${S}" height="${S}" style="display:block;image-rendering:auto" alt="aerial photo ${esc(ph.cur)}">` : `<div style="padding:130px 0;text-align:center;color:#8a93a6">${ph.err ? "photo search failed: " + esc(ph.err) : ph.years ? "no NAIP photo here" : "finding photos…"}</div>`) +
+        `<svg width="${S}" height="${S}" style="position:absolute;left:0;top:0;pointer-events:none"><polygon points="${pts}" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 3" opacity=".9"/></svg></div>` +
+        (ph.years && ph.years.length ? `<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px">` + ph.years.map((x) => { const v = yst(x.y);
+          return `<span data-phy="${x.y}" title="${esc(x.d)}${v ? " · " + esc(String(v).replace(/_/g, " ")) : ""}" style="cursor:pointer;padding:1px 6px;border:1px solid ${x.y === ph.cur ? "#cfd6e4" : "#2a3140"};border-radius:3px;${x.y === ph.cur ? "background:#1c2230;" : ""}">` +
+            (v && ST[v] ? `<span style="color:rgb(${col(v)})">■</span> ` : "") + `${x.y}</span>`; }).join("") + `</div>` : "") +
+        `<div style="margin-top:6px;color:#8a93a6;font-size:11px">${cur ? `Photo ${esc(cur.d)} · ` : ""}40 m across · dashed line = the pool found by the scan<br>USDA NAIP aerial imagery (public domain), via Microsoft Planetary Computer</div>`;
+    }
     bindPanel(el) {
       this.panel = el; el.classList.add("ptp");
       el.addEventListener("change", (e) => {
