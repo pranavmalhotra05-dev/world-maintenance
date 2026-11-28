@@ -1,0 +1,66 @@
+# Phoenix-metro LiDAR pool scan in parallel slices (usa/cloud_scan.py). Started by hand only.
+# Input bundle (work units, EPT hierarchy, boundary, places, per-tile Overture footprints, slice plan) is the
+# release asset "pool-scan-bundle/bundle.tar.gz". Each slice uploads its finished tiles as an artifact.
+# Data: USGS 3DEP (public domain), USDA NAIP via Planetary Computer (public domain), Overture buildings (ODbL / CDLA).
+name: pool-scan
+on:
+  workflow_dispatch:
+    inputs:
+      first:
+        description: "first slice"
+        default: "0"
+      last:
+        description: "last slice"
+        default: "59"
+permissions:
+  contents: read
+jobs:
+  slices:
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.m.outputs.list }}
+    steps:
+      - id: m
+        run: echo "list=$(python3 -c "import json;print(json.dumps(list(range(${{ inputs.first }}, ${{ inputs.last }} + 1))))")" >> "$GITHUB_OUTPUT"
+  scan:
+    needs: slices
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: ${{ fromJSON(needs.slices.outputs.list) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: usa
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -q numpy scipy "laspy[lazrs]" shapely pyproj requests rasterio affine pystac-client planetary-computer pillow
+      - name: Input bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p usa/_cache/lidar_water
+          gh release download pool-scan-bundle -p bundle.tar.gz -R "${{ github.repository }}"
+          tar xzf bundle.tar.gz -C usa/_cache/lidar_water && rm bundle.tar.gz
+      - name: Scan slice ${{ matrix.shard }} (two workers)
+        run: |
+          python -u -W ignore usa/cloud_scan.py shard --shard ${{ matrix.shard }} --sub 0 --subs 2 > w0.log 2>&1 &
+          python -u -W ignore usa/cloud_scan.py shard --shard ${{ matrix.shard }} --sub 1 --subs 2 > w1.log 2>&1 &
+          wait
+          grep -v "^ *unit " w0.log w1.log | tail -n 60
+          ls out/phoenix_metro_lidar | wc -l
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tiles-${{ matrix.shard }}
+          path: |
+            out/phoenix_metro_lidar/*.json
+            w0.log
+            w1.log
+          if-no-files-found: warn
+          retention-days: 7
