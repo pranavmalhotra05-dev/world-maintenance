@@ -65,7 +65,7 @@ def shard(i, sub, subs, out, deadline):
     need = [{f"{u['x']}_{u['y']}" for u in L.tile_units(tx, ty, units) if u["buildings"]} for tx, ty in mine]
     print(f"shard {i}.{sub}: {len(mine)} tiles", flush=True)
     _, gu = L.city_tiles()
-    n_ok = 0
+    n_ok = n_fail = 0
     for k, (tx, ty) in enumerate(mine):
         if time.time() - t_start > deadline:
             print(f"shard {i}.{sub}: deadline reached after {k} tiles", flush=True); break
@@ -80,7 +80,10 @@ def shard(i, sub, subs, out, deadline):
             print(f"  tile {tx}_{ty} [{k + 1}/{len(mine)}] holes {st.get('holes')} confirmed {st.get('confirmed')} "
                   f"{st.get('skipped', '')} ({(time.time() - t_start) / 60:.0f} min)", flush=True)
         except Exception as e:  # noqa: BLE001
+            n_fail += 1
             print(f"  tile {tx}_{ty} failed: {str(e)[:300]}", flush=True)
+            if n_fail >= 5 and n_ok == 0:
+                sys.exit(f"shard {i}.{sub}: first {n_fail} tiles failed, stopping")
         later = set().union(*need[k + 1:]) if k + 1 < len(need) else set()
         for key in need[k] - later:                     # free the disk: this unit is not needed again
             (L.UNITS / f"{key}.npz").unlink(missing_ok=True)

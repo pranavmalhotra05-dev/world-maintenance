@@ -47,13 +47,15 @@ jobs:
           mkdir -p usa/_cache/lidar_water
           gh release download pool-scan-bundle -p bundle.tar.gz -R "${{ github.repository }}"
           tar xzf bundle.tar.gz -C usa/_cache/lidar_water && rm bundle.tar.gz
+          gh release download pool-scan-bundle -p scottsdale_boundary.geojson -R "${{ github.repository }}" -O usa/_cache/lidar_water/boundary.geojson
       - name: Scan slice ${{ matrix.shard }} (two workers)
         run: |
           python -u -W ignore usa/cloud_scan.py shard --shard ${{ matrix.shard }} --sub 0 --subs 2 > w0.log 2>&1 &
           python -u -W ignore usa/cloud_scan.py shard --shard ${{ matrix.shard }} --sub 1 --subs 2 > w1.log 2>&1 &
-          wait
+          wait %1; e0=$?; wait %2; e1=$?
           grep -v "^ *unit " w0.log w1.log | tail -n 60
           ls out/phoenix_metro_lidar | wc -l
+          [ $e0 -eq 0 ] && [ $e1 -eq 0 ]
       - uses: actions/upload-artifact@v4
         if: always()
         with:
