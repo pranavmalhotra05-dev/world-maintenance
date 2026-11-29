@@ -17,7 +17,8 @@ tiers are an assumption, stated as such in the viewer.
   .venv/Scripts/python.exe usa/build_pool_value.py
 
 Writes phoenix_metro.json (metro tracts, as before) and arizona.json (every Arizona tract with scanned pools: Phoenix
-metro plus the Arizona areas of usa/lidar_water.py AZ_AREAS that have been scanned).
+metro plus the Arizona areas of usa/lidar_water.py AZ_AREAS that have been scanned, plus the photo-only towns of
+usa/pools_naip_towns.py: their pools with water on the newest NAIP flight).
 """
 import glob
 import json
@@ -31,6 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PA = ROOT / "web/app/data/pools_area"
 BBOX = (-112.95, 32.85, -111.25, 34.05)
 PRICE = 170
+NAIP_WATER = ("clean_blue", "turquoise", "green_algae", "dark")
 
 
 def premium(hv):
@@ -51,14 +53,17 @@ def build(slug, bbox, areas):
             if key in seen:                      # metro tiles copied from Scottsdale: count once
                 continue
             seen.add(key)
-            for h in json.load(open(f)).get("holes", []):
-                if h.get("kind") != "pool" or h.get("label") != "water hole confirmed by photo":
-                    continue
-                p = Point(h["centre"])
-                for i in tree.query(p, predicate="within"):
+            d = json.load(open(f))
+            if area.endswith("_naip"):           # photo-only towns: pools with water on the newest NAIP flight
+                items = [(p["centre"], p["latest_state"] == "green_algae") for p in d.get("pools", [])
+                         if p.get("kind") != "community" and p.get("latest_state") in NAIP_WATER]
+            else:
+                items = [(h["centre"], (h.get("photo") or {}).get("state") == "green_algae") for h in d.get("holes", [])
+                         if h.get("kind") == "pool" and h.get("label") == "water hole confirmed by photo"]
+            for c, green in items:
+                for i in tree.query(Point(c), predicate="within"):
                     cnt[i] += 1
-                    if (h.get("photo") or {}).get("state") == "green_algae":
-                        grn[i] += 1
+                    grn[i] += green
                     break
     out = []
     for t, g, n, gn in zip(tr, geoms, cnt, grn):
@@ -89,6 +94,7 @@ def build(slug, bbox, areas):
 def main():
     build("phoenix_metro", BBOX, ("phoenix_metro_lidar", "scottsdale_lidar"))
     az = sorted(p.name for p in PA.glob("*_lidar") if p.is_dir() and p.name not in ("phoenix_metro_lidar", "scottsdale_lidar"))
+    az += sorted(p.name for p in PA.glob("*_naip") if p.is_dir())      # photo-only towns (usa/pools_naip_towns.py)
     build("arizona", None, ("phoenix_metro_lidar", "scottsdale_lidar", *az))
 
 
