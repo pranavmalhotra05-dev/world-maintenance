@@ -1,11 +1,16 @@
-# Phoenix-metro LiDAR pool scan in parallel slices (usa/cloud_scan.py). Started by hand only.
-# Input bundle (work units, EPT hierarchy, boundary, places, per-tile Overture footprints, slice plan) is the
-# release asset "pool-scan-bundle/bundle.tar.gz". Each slice uploads its finished tiles as an artifact.
-# Data: USGS 3DEP (public domain), USDA NAIP via Planetary Computer (public domain), Overture buildings (ODbL / CDLA).
+# LiDAR pool scan in parallel slices (usa/cloud_scan.py) for the Phoenix metro or any Arizona area. Started by hand only.
+# Input bundle (work units, EPT hierarchy / LAZ tile list, boundary, places, per-tile Overture footprints, slice plan) is a
+# release asset of "pool-scan-bundle": bundle.tar.gz (phoenix_metro) or bundle_<area>.tar.gz. Each slice uploads its
+# finished tiles as an artifact. Data: USGS 3DEP (public domain), USDA NAIP via Planetary Computer (public domain),
+# Overture buildings (ODbL / CDLA), Census TIGER (public domain).
 name: pool-scan
+run-name: pool-scan ${{ inputs.area }} ${{ inputs.first }}-${{ inputs.last }}
 on:
   workflow_dispatch:
     inputs:
+      area:
+        description: "area slug (phoenix_metro, tucson, yuma, ...)"
+        default: "phoenix_metro"
       first:
         description: "first slice"
         default: "0"
@@ -31,6 +36,8 @@ jobs:
       max-parallel: 20
       matrix:
         shard: ${{ fromJSON(needs.slices.outputs.list) }}
+    env:
+      AREA: ${{ inputs.area }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,25 +52,27 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p usa/_cache/lidar_water
-          gh release download pool-scan-bundle -p bundle.tar.gz -R "${{ github.repository }}"
-          tar xzf bundle.tar.gz -C usa/_cache/lidar_water && rm bundle.tar.gz
+          if [ "$AREA" = "phoenix_metro" ]; then B=bundle.tar.gz; P=cloud_plan.json; PD=usa/_cache/lidar_water/cloud_plan.json
+          else B=bundle_$AREA.tar.gz; P=cloud_plan_$AREA.json; PD=usa/_cache/lidar_water/$AREA/cloud_plan.json; fi
+          gh release download pool-scan-bundle -p "$B" -R "${{ github.repository }}"
+          tar xzf "$B" -C usa/_cache/lidar_water && rm "$B"
           gh release download pool-scan-bundle -p scottsdale_boundary.geojson -R "${{ github.repository }}" -O usa/_cache/lidar_water/boundary.geojson
           # a newer slice plan (re-runs of missed tiles) replaces the one inside the bundle when present
-          gh release download pool-scan-bundle -p cloud_plan.json -R "${{ github.repository }}" -O usa/_cache/lidar_water/cloud_plan.json --clobber || true
-      - name: Scan slice ${{ matrix.shard }} (two workers)
+          gh release download pool-scan-bundle -p "$P" -R "${{ github.repository }}" -O "$PD" --clobber || true
+      - name: Scan ${{ inputs.area }} slice ${{ matrix.shard }} (two workers)
         run: |
-          python -u -W ignore usa/cloud_scan.py shard --shard ${{ matrix.shard }} --sub 0 --subs 2 > w0.log 2>&1 &
-          python -u -W ignore usa/cloud_scan.py shard --shard ${{ matrix.shard }} --sub 1 --subs 2 > w1.log 2>&1 &
+          python -u -W ignore usa/cloud_scan.py shard --area "$AREA" --shard ${{ matrix.shard }} --sub 0 --subs 2 > w0.log 2>&1 &
+          python -u -W ignore usa/cloud_scan.py shard --area "$AREA" --shard ${{ matrix.shard }} --sub 1 --subs 2 > w1.log 2>&1 &
           wait %1; e0=$?; wait %2; e1=$?
           grep -v "^ *unit " w0.log w1.log | tail -n 60
-          ls out/phoenix_metro_lidar | wc -l
+          ls out/${AREA}_lidar 2>/dev/null | wc -l
           [ $e0 -eq 0 ] && [ $e1 -eq 0 ]
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: tiles-${{ matrix.shard }}
+          name: tiles-${{ inputs.area }}-${{ matrix.shard }}
           path: |
-            out/phoenix_metro_lidar/*.json
+            out/${{ inputs.area }}_lidar/*.json
             w0.log
             w1.log
           if-no-files-found: warn

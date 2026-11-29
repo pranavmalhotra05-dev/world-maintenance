@@ -45,6 +45,85 @@ UNIT_DEPTH = 8                # EPT depth of a work unit (~620 m on the ground a
 MARGIN = 40.0                 # detection margin around a 1 km tile, metres
 MIN_M2, POOL_MAX, COMM_MAX = 8.0, 150.0, 1500.0
 NOISE = (7, 18)
+PROJECT_YEAR = 2021           # collection year of PROJECT (MaricopaPinal_1_2020 was flown in 2021, USGS WESM)
+DENS_MIN = 5.0                # points/m2 a hole's surroundings must reach (scaled down for 1 m cells on sparser surveys)
+ACA = None                    # area-level cache (boundary, places, Overture) when an area has several LiDAR parts
+
+# Arizona urban areas beyond the Phoenix metro: slug -> 2020 Census Urban Area GEOIDs (TIGERweb ACS2024 layer 88),
+# clipped to Arizona. Each area is split into parts, one per 3DEP project; every 1 km tile is scanned with one project.
+AZ_AREAS = {
+    "tucson": ["88732", "35245", "77158", "89910", "20247", "54295"],
+    "yuma": ["98020", "79120", "82981", "16830"],
+    "prescott": ["72112", "72122", "16561"],
+    "flagstaff": ["29818", "60663"],
+    "lake_havasu": ["46747"],
+    "bullhead": ["11431"],
+    "sierra_vista": ["81901"],
+    "phoenix_fringe": ["14401", "54477", "33960", "11134", "11139", "33742", "30073", "29980", "19882", "03088", "68499"],
+    "verde_valley": ["20595", "13170"],
+    "kingman": ["45127"],
+    "payson": ["68158"],
+    "white_mountains": ["69562", "81712", "38060", "82684"],
+    "nogales": ["63325"],
+    "safford": ["77095"],
+    "douglas_bisbee": ["24499", "07813"],
+    "parker_quartzsite": ["67645", "72937"],
+    "wickenburg": ["95158"],
+    "globe": ["33679"],
+    "winslow": ["96616"],
+    "benson": ["06949"],
+    "sedona": ["80470", "90640"],                 # Sedona + Village of Oak Creek: 2023 LAZ (AZ_NorthCentral_4_B23) only
+    "rio_verde": ["75092"],                       # 2023 LAZ (AZ_NorthCentral_2_B23) only
+    "page": ["66808"],                            # 2023 LAZ (AZ_NorthEast_4_D23), ~80% of the area
+}
+AZ_NAMES = {"tucson": "Tucson", "yuma": "Yuma", "prescott": "Prescott", "flagstaff": "Flagstaff", "lake_havasu": "Lake Havasu City",
+            "bullhead": "Bullhead City", "sierra_vista": "Sierra Vista", "phoenix_fringe": "Phoenix-metro fringe towns",
+            "verde_valley": "Verde Valley", "kingman": "Kingman", "payson": "Payson", "white_mountains": "White Mountains",
+            "nogales": "Nogales", "safford": "Safford", "douglas_bisbee": "Douglas and Bisbee", "parker_quartzsite": "Parker and Quartzsite",
+            "wickenburg": "Wickenburg", "globe": "Globe", "winslow": "Winslow", "benson": "Benson",
+            "sedona": "Sedona and Village of Oak Creek", "rio_verde": "Rio Verde", "page": "Page"}
+GOOD_DENSITY = 8.0            # points/m2 at which 0.5 m cells work; sparser surveys are gridded at 1 m
+
+
+def aca():
+    return ACA or AC
+
+
+def project_year(name):
+    """Collection year from a 3DEP project name: ..._2021 -> 2021, ..._D23 / _C23 -> 2023; LAS_2019 republishes count by survey year."""
+    import re
+    m = re.findall(r"_[A-Z](\d\d)$", name)
+    if m:
+        return 2000 + int(m[0])
+    ys = [int(y) for y in re.findall(r"(20\d\d)", name)]
+    if "LAS_" in name and len(ys) > 1:
+        return ys[-2]
+    return ys[-1] if ys else None
+
+
+def set_project(name, density=None):
+    """Point the fetch/detect code at one 3DEP EPT project; sparse surveys use 1 m cells."""
+    global PROJECT, EPT, PROJECT_YEAR, R, DENS_MIN
+    PROJECT, EPT = name, f"{EPT_BASE}/{name}"
+    PROJECT_YEAR = 2021 if name == "AZ_MaricopaPinal_1_2020" else project_year(name)
+    if density is not None and density < GOOD_DENSITY:
+        R, DENS_MIN = 1.0, 1.5
+    else:
+        R, DENS_MIN = 0.5, 5.0
+
+
+def az_parts(slug):
+    return json.load(open(CACHE / slug / "parts.json"))["parts"]
+
+
+def use_part(slug, part):
+    """Select one LiDAR part of an Arizona area: its cache dir, project and cell size."""
+    global AREA, AC, ACA, OUT, UNITS, ANC
+    AREA, ACA = slug, CACHE / slug
+    AC = ACA / part["project"]
+    UNITS, ANC = AC / "units", AC / "anc"          # unit rasters are per project (unit ids differ between projects)
+    OUT = ROOT / "web" / "app" / "data" / "pools_area" / f"{slug}_lidar"
+    set_project(part["project"], part.get("density"))
 
 
 def log(*a):
@@ -245,6 +324,227 @@ def prep_metro():
         f"{len([t for t in tiles if t in tb])} tiles with buildings of {len(tiles)}")
 
 
+def tnm_products(bbox):
+    """USGS National Map LiDAR point-cloud tiles (LAZ, public domain) intersecting bbox (lon/lat)."""
+    out, off = [], 0
+    while True:
+        d = None
+        for t in range(5):
+            try:
+                d = get("https://tnmaccess.nationalmap.gov/api/v1/products", params={"datasets": "Lidar Point Cloud (LPC)",
+                        "bbox": ",".join(f"{v:.5f}" for v in bbox), "max": 500, "offset": off, "outputFormat": "JSON"}, timeout=180).json()
+                break
+            except Exception:  # noqa: BLE001
+                time.sleep(10 * (t + 1))
+        if d is None:
+            raise SystemExit("TNM products query failed")
+        it = d.get("items", [])
+        out += it
+        off += len(it)
+        if not it or off >= d.get("total", 0):
+            return out
+
+
+def laz_project_density(url):
+    """Median points/m2 of a National Map LAZ project, from its virtual point cloud index (.vpc, STAC items with
+    pc:count and the tile footprint) on the USGS public S3 bucket prd-tnm."""
+    import re
+    from shapely.geometry import shape
+    from shapely.ops import transform
+    m = re.search(r"/Projects/([^/]+)/(?:([^/]+)/)?LAZ/", url)
+    proj, sub = m.group(1), m.group(2) or m.group(1)
+    eq = tf(4326, 6933)
+    for pj in dict.fromkeys([proj, re.sub(r"_20\d\d_", "_", proj)]):
+        v = f"https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/LPC/Projects/{pj}/{sub}/{sub}.vpc" if m.group(2) else             f"https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/LPC/Projects/{pj}/{sub}.vpc"
+        try:
+            r = get(v, timeout=300)
+        except Exception:  # noqa: BLE001
+            continue
+        if r.status_code != 200:
+            continue
+        ds = []
+        for f in r.json().get("features", []):
+            n = (f.get("properties") or {}).get("pc:count")
+            if n and f.get("geometry"):
+                g = shape({"type": f["geometry"]["type"], "coordinates": [[c[:2] for c in ring] for ring in f["geometry"]["coordinates"]]})
+                a = transform(eq.transform, g).area
+                if a > 1000:
+                    ds.append(n / a)
+        if ds:
+            return float(np.median(ds))
+    return None
+
+
+def prep_az(slug):
+    """An Arizona urban area: Census UA boundary (clipped to AZ), places, Overture, and one part per 3DEP project.
+    Projects are ranked newest first (then by share of the area); each 1 km tile goes to the newest project that covers
+    at least half of its in-area land, else to the project covering most of it. Projects in the AWS EPT bucket are read
+    as EPT; projects published only as LAZ tiles on the USGS National Map are read tile by tile."""
+    import duckdb
+    import re
+    from shapely import wkb
+    from shapely.geometry import box, shape, mapping
+    from shapely.ops import transform, unary_union
+    global ACA, AC
+    ACA = AC = CACHE / slug
+    ACA.mkdir(parents=True, exist_ok=True)
+    bf = ACA / "boundary.geojson"
+    if not bf.exists():
+        ids = AZ_AREAS[slug]
+        fc = tiger_query(88, where="GEOID IN (" + ",".join(f"'{g}'" for g in ids) + ")")
+        az = shape(tiger_query(80, where="NAME='Arizona'")["features"][0]["geometry"])
+        ua = unary_union([shape(f["geometry"]).buffer(0) for f in fc["features"]])
+        g = ua.intersection(az.buffer(0))
+        json.dump({"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {
+            "NAME": " + ".join(sorted(f["properties"]["NAME"] for f in fc["features"])), "GEOID": ",".join(ids),
+            "slug": slug, "clipped_to": "Arizona (TIGER States)"}, "geometry": mapping(g)}]}, open(bf, "w"))
+        log(f"{slug}: {len(fc['features'])} urban areas, {g.area * 111 * 111 * 0.85:.0f} km2 in AZ")
+    g = shape(json.load(open(bf))["features"][0]["geometry"])
+    W, S, E, N = g.bounds
+    pf = ACA / "places.geojson"
+    if not pf.exists():
+        inc = tiger_query(28, bbox=(W, S, E, N)); cdp = tiger_query(30, bbox=(W, S, E, N))
+        for f in inc["features"]:
+            f["properties"]["kind"] = "incorporated"
+        for f in cdp["features"]:
+            f["properties"]["kind"] = "cdp"
+        json.dump({"type": "FeatureCollection", "features": inc["features"] + cdp["features"]}, open(pf, "w"))
+    of = ACA / "buildings.npz"
+    if not of.exists():
+        from usa.build_block import overture_release
+        rel = overture_release()
+        con = duckdb.connect()
+        con.execute("INSTALL httpfs; LOAD httpfs; INSTALL spatial; LOAD spatial; SET s3_region='us-west-2'; SET http_retries=10; SET http_retry_wait_ms=2000; SET threads=4;")
+        rows = None
+        for attempt in range(4):
+            try:
+                rows = _q(con, rel, W, S, E, N); break
+            except Exception as e:  # noqa: BLE001
+                log(f"Overture query failed ({str(e)[:120]}), retry"); time.sleep(30)
+        if rows is None:
+            raise SystemExit("Overture query failed")
+        log(f"{slug}: Overture {rel}: {len(rows)} footprints")
+        np.savez(of, wkb=np.array([bytes(r[0]) for r in rows], dtype=object), release=rel)
+    split_buildings()
+    tb = tile_building_counts()
+    to_utm = tf(4326, UTM)
+    gu = transform(lambda a, b, z=None: to_utm.transform(a, b), g)
+    tiles = [t for t in city_tiles()[0] if t in tb]
+    # candidate projects: EPT bucket + National Map LAZ-only projects
+    from pyproj import Transformer
+    eq = Transformer.from_crs(4326, 6933, always_xy=True)
+    cands = []
+    ept_names = set()
+    for f in json.load(open(ROOT / "data" / "national" / "ept_boundaries.geojson"))["features"]:
+        n = f["properties"]["name"]; ept_names.add(n)
+        pg = shape(f["geometry"]).buffer(0)
+        if not pg.intersects(g):
+            continue
+        share = pg.intersection(g).area / g.area
+        if share < 0.005:
+            continue
+        dens = f["properties"]["count"] / max(transform(eq.transform, pg).area, 1)
+        cands.append({"project": n, "source": "ept", "year": project_year(n), "share": round(share, 4), "density": round(dens, 1),
+                      "poly": transform(lambda a, b, z=None: to_utm.transform(a, b), pg.intersection(g))})
+    lz = {}
+    for i in tnm_products((W, S, E, N)):
+        m = re.search(r"/Projects/([^/]+)/(?:([^/]+)/)?LAZ/", i.get("downloadURL", ""))
+        bb = i.get("boundingBox") or {}
+        if not m or not bb or not i["downloadURL"].lower().endswith((".laz", ".la")):
+            continue
+        sub = m.group(2) or m.group(1)
+        if sub in ept_names:
+            continue
+        b = box(bb["minX"], bb["minY"], bb["maxX"], bb["maxY"])
+        if b.intersects(g):
+            lz.setdefault(sub, []).append({"url": i["downloadURL"], "bbox": [bb["minX"], bb["minY"], bb["maxX"], bb["maxY"]],
+                                           "size": i.get("sizeInBytes")})
+    for sub, ts in lz.items():
+        cov = unary_union([box(*t["bbox"]) for t in ts]).intersection(g)
+        share = cov.area / g.area
+        if share < 0.005:
+            continue
+        try:
+            dens = laz_project_density(ts[0]["url"])
+        except Exception:  # noqa: BLE001
+            dens = None
+        cands.append({"project": sub, "source": "laz", "year": project_year(sub), "share": round(share, 4),
+                      "density": None if dens is None else round(dens, 1), "laz": ts,
+                      "poly": transform(lambda a, b, z=None: to_utm.transform(a, b), cov)})
+    cands.sort(key=lambda c: (-(c["year"] or 0), -c["share"]))
+    log(f"{slug}: candidate projects " + "; ".join(f"{c['project']} ({c['source']}, {c['year']}, share {c['share']}, {c['density']} pts/m2)" for c in cands))
+    assign = {}
+    for t in tiles:
+        land = box(t[0] * 1000, t[1] * 1000, t[0] * 1000 + 1000, t[1] * 1000 + 1000).intersection(gu)
+        if land.is_empty:
+            continue
+        best, bov = None, 0.0
+        for c in cands:
+            ov = c["poly"].intersection(land).area / land.area
+            if ov >= 0.5:
+                best = c; break
+            if ov > bov:
+                best, bov = c, ov
+        if best is not None and (best["poly"].intersection(land).area / land.area) > 0.02:
+            assign.setdefault(best["project"], []).append(t)
+    to_m = tf(UTM, 3857)
+    parts = []
+    for c in cands:
+        ts = assign.get(c["project"])
+        if not ts:
+            continue
+        pdir = ACA / c["project"]; pdir.mkdir(exist_ok=True)
+        json.dump([f"{a}_{b}" for a, b in ts], open(pdir / "tiles.json", "w"))
+        tu = unary_union([box(a * 1000 - MARGIN, b * 1000 - MARGIN, a * 1000 + 1000 + MARGIN, b * 1000 + 1000 + MARGIN) for a, b in ts])
+        tm = transform(lambda a, b, z=None: to_m.transform(a, b), tu)
+        part = {k: v for k, v in c.items() if k not in ("poly", "laz")}
+        part["tiles"] = len(ts)
+        parts.append(part)
+        if (pdir / "units.json").exists():
+            continue
+        bld = np.load(of, allow_pickle=True)["wkb"]
+        cents = np.array([wkb.loads(b).representative_point().coords[0] for b in bld])
+        to3857 = tf(4326, 3857)
+        bx, by = to3857.transform(cents[:, 0], cents[:, 1])
+        bx, by = np.asarray(bx), np.asarray(by)
+        if c["source"] == "ept":
+            set_project(c["project"], c["density"])
+            root = get(f"{EPT}/ept.json", timeout=60).json()["bounds"]
+            found, sub = hier_walk(root, tm.bounds, "0-0-0-0", stop_depth=UNIT_DEPTH + 1)
+            json.dump({"root": root, "nodes": found, "sub": sub}, open(pdir / "hierarchy.json", "w"))
+            s_ = 2 ** UNIT_DEPTH; w = (root[3] - root[0]) / s_; h = (root[4] - root[1]) / s_
+            has_b = set(zip(np.floor((bx - root[0]) / w).astype(int).tolist(), np.floor((by - root[1]) / h).astype(int).tolist()))
+            pts = {}
+            for k, n in list(found.items()) + [(k, 1) for k in sub]:
+                d, x, y, _ = map(int, k.split("-"))
+                if d >= UNIT_DEPTH:
+                    u = (x >> (d - UNIT_DEPTH), y >> (d - UNIT_DEPTH))
+                    pts[u] = pts.get(u, 0) + n
+            units = []
+            for (x, y), n in pts.items():
+                ub = box(root[0] + x * w, root[1] + y * h, root[0] + (x + 1) * w, root[1] + (y + 1) * h)
+                if ub.intersects(tm):
+                    units.append({"x": x, "y": y, "points": n, "buildings": (x, y) in has_b, "bbox3857": list(ub.bounds)})
+        else:
+            from shapely import STRtree
+            from shapely.geometry import Point
+            units = []
+            for k, t in enumerate(c["laz"]):
+                xs, ys = to3857.transform([t["bbox"][0], t["bbox"][2]], [t["bbox"][1], t["bbox"][3]])
+                ub = box(min(xs), min(ys), max(xs), max(ys))
+                if not ub.intersects(tm):
+                    continue
+                inb = bool(((bx >= ub.bounds[0]) & (bx < ub.bounds[2]) & (by >= ub.bounds[1]) & (by < ub.bounds[3])).any())
+                units.append({"x": k, "y": 0, "url": t["url"], "size": t["size"], "buildings": inb, "bbox3857": list(ub.bounds)})
+        units.sort(key=lambda u: (u["y"], u["x"]))
+        json.dump({"depth": UNIT_DEPTH, "source": c["source"], "project": c["project"], "units": units}, open(pdir / "units.json", "w"))
+        log(f"{slug}/{c['project']}: {len(ts)} tiles, {len(units)} units ({sum(u['buildings'] for u in units)} with buildings)")
+    nocov = [f"{a}_{b}" for a, b in tiles if not any(f"{a}_{b}" in json.load(open(ACA / p["project"] / "tiles.json")) for p in parts)]
+    json.dump({"slug": slug, "made": time.strftime("%Y-%m-%d %H:%M"), "parts": parts, "tiles_with_buildings": len(tiles),
+               "tiles_without_lidar": nocov}, open(ACA / "parts.json", "w"), indent=1)
+    log(f"{slug}: {len(tiles)} tiles with buildings, {len(parts)} parts, {len(nocov)} tiles without LiDAR")
+
+
 _PLACES = None
 
 
@@ -254,7 +554,7 @@ def place_of(lon, lat):
     from shapely.geometry import shape, Point
     from shapely import STRtree
     if _PLACES is None:
-        pf = AC / "places.geojson"
+        pf = aca() / "places.geojson"
         if not pf.exists():
             _PLACES = (None, [], [])
         else:
@@ -354,8 +654,42 @@ def grid_origin():
     return math.floor(min(xs) / 1000 - 1) * 1000.0, math.floor(min(ys) / 1000 - 1) * 1000.0
 
 
+def read_laz(url):
+    """One National Map LAZ tile (every point) -> EPSG:3857 x/y, z in metres, class, intensity."""
+    import laspy
+    from pyproj import CRS
+    b = None
+    for i in range(10):                    # rockyweb.usgs.gov answers 429 when busy: back off up to ~10 min in total
+        try:
+            b = _get(url, tries=1, timeout=900).content
+            break
+        except Exception:  # noqa: BLE001
+            if i == 9:
+                raise
+            time.sleep(min(15 * 2 ** i, 120))
+    las = laspy.read(io.BytesIO(b))
+    crs = las.header.parse_crs()
+    if crs is None:
+        raise RuntimeError(f"no CRS in {url}")
+    hz = crs.sub_crs_list[0] if crs.is_compound else crs
+    x, y = tf(hz, 3857).transform(np.asarray(las.x), np.asarray(las.y))
+    z = np.asarray(las.z, dtype=np.float64)
+    vu = None
+    if crs.is_compound and len(crs.sub_crs_list) > 1:
+        vu = (crs.sub_crs_list[1].axis_info[0].unit_name or "").lower()
+    elif hz.axis_info:
+        vu = (hz.axis_info[0].unit_name or "").lower()   # no vertical CRS: assume the horizontal unit
+    if vu and "foot" in vu:
+        z = z * (0.3048006096 if "us" in vu else 0.3048)
+    return len(b), {"x": np.asarray(x), "y": np.asarray(y), "z": z.astype(np.float32),
+                    "c": np.asarray(las.classification).astype(np.uint8), "i": np.asarray(las.intensity).astype(np.uint16)}
+
+
 def fetch_unit(u, H, root, E0, N0, to_utm, pool):
     x, y = u["x"], u["y"]
+    if u.get("url"):                                  # National Map LAZ tile instead of EPT nodes
+        keys, anc, res = [u["url"]], [], [read_laz(u["url"])]
+        return _grid_unit(u, res, keys, anc, E0, N0, to_utm, time.time())
     keys, anc = list(H["by_unit"].get((x, y), [])), []
     bbu = u["bbox3857"]
     subs = H["sub_by_unit"].get((x, y), [])
@@ -368,6 +702,12 @@ def fetch_unit(u, H, root, E0, N0, to_utm, pool):
     bb = u["bbox3857"]
     t0 = time.time()
     res = list(pool.map(lambda k: read_node(k), keys)) + list(pool.map(ancestor, anc))
+    return _grid_unit(u, res, keys, anc, E0, N0, to_utm, t0)
+
+
+def _grid_unit(u, res, keys, anc, E0, N0, to_utm, t0):
+    x, y = u["x"], u["y"]
+    bb = u["bbox3857"]
     nbytes = sum(r[0] for r in res)
     parts = []
     for _, d in res:
@@ -416,7 +756,7 @@ def fetch_unit(u, H, root, E0, N0, to_utm, pool):
 def fetch(limit=None, threads=12, only=None, order=None):
     UNITS.mkdir(parents=True, exist_ok=True); ANC.mkdir(parents=True, exist_ok=True)
     U = json.load(open(AC / "units.json"))["units"]
-    hj = json.load(open(AC / "hierarchy.json"))
+    hj = json.load(open(AC / "hierarchy.json")) if (AC / "hierarchy.json").exists() else {"root": None, "sub": [], "nodes": {}}
     root = hj["root"]
     H = {"by_unit": {}, "coarse": [], "sub_by_unit": {}, "root": root}
     for k in hj["sub"]:
@@ -553,11 +893,11 @@ def split_buildings():
     import os
     from shapely import wkb
     from shapely.ops import transform
-    d = AC / "bld_tiles"
+    d = aca() / "bld_tiles"
     if (d / "_done").exists():
         return d
     d.mkdir(exist_ok=True)
-    z = np.load(AC / "buildings.npz", allow_pickle=True)
+    z = np.load(aca() / "buildings.npz", allow_pickle=True)
     to_utm = tf(4326, UTM)
     per = {}
     for b in z["wkb"]:
@@ -580,7 +920,7 @@ def buildings_raster(e0, n0, nx, ny, erode_m=1.0):
     from affine import Affine
     from shapely import wkb
     from shapely.geometry import box
-    d = AC / "bld_tiles"
+    d = aca() / "bld_tiles"
     if not (d / "_done").exists():
         return _buildings_raster_all(e0, n0, nx, ny, erode_m)
     tx, ty = int((e0 + MARGIN) // 1000), int((n0 + MARGIN) // 1000)
@@ -602,7 +942,7 @@ def _buildings_raster_all(e0, n0, nx, ny, erode_m=1.0):
     from shapely.geometry import box
     if not hasattr(buildings_raster, "B"):
         from shapely import STRtree
-        z = np.load(AC / "buildings.npz", allow_pickle=True)
+        z = np.load(aca() / "buildings.npz", allow_pickle=True)
         to_utm = tf(4326, UTM)
         geoms = [transform(lambda a, b, c=None: to_utm.transform(a, b), wkb.loads(b)) for b in z["wkb"]]
         buildings_raster.B = geoms; buildings_raster.T = STRtree(geoms)
@@ -719,7 +1059,7 @@ def _detect_tile(tx, ty, units, idx, boundary_utm, force=False):
     outf = OUT / f"{tx}_{ty}.json"
     if outf.exists() and not force:
         return {"cached": True}
-    if AREA != "scottsdale":
+    if AREA == "phoenix_metro":
         sf = ROOT / "web" / "app" / "data" / "pools_area" / "scottsdale_lidar" / f"{tx}_{ty}.json"
         if sf.exists() and scottsdale_covers(tx, ty):
             d = json.load(open(sf))
@@ -818,7 +1158,7 @@ def _detect_tile(tx, ty, units, idx, boundary_utm, force=False):
             why = "not_surrounded"
         elif elong > (6 if a <= POOL_MAX else 4) or fill < 0.55:
             why = "not_compact"
-        elif dens_ring < max(5.0, 0.35 * medd):
+        elif dens_ring < max(DENS_MIN, 0.35 * medd):
             why = "low_density_area"
         elif bov > 0.3:
             why = "under_roof"
@@ -882,7 +1222,7 @@ def _detect_tile(tx, ty, units, idx, boundary_utm, force=False):
         lon, lat = to_ll.transform(c["ce"], c["cn"])
         ring = ring_ll(m, e0 + xs.start * R, n0 + ys.start * R, to_ll)
         holes.append({"id": f"{tx}_{ty}_{len(holes)}", "ring": ring, "area_m2": c["area_m2"], "centre": [round(lon, 7), round(lat, 7)],
-                      "lidar": {"project": PROJECT, "year": 2021, "density_ppm2_around": c["dens_ring"], "class9_cells": c["c9"],
+                      "lidar": {"project": PROJECT, "year": PROJECT_YEAR, "density_ppm2_around": c["dens_ring"], "class9_cells": c["c9"],
                                 "empty_cells": c["empty"], "cells": c["cells"], "returns_inside": c["pts_in"], "noise_inside": c["noise_in"],
                                 "ring_coverage": c["ring_cov"], "ring_height_m": c["ring_h"], "elongation": c["elong"], "hull_fill": c["fill"],
                                 "on_footprint_frac": c["bld_full"], "ring_intensity": c["int_ring"]},
@@ -922,7 +1262,7 @@ def scottsdale_covers(tx, ty):
 def city_tiles():
     from shapely.geometry import shape, box
     from shapely.ops import transform
-    g = shape(json.load(open(AC / "boundary.geojson"))["features"][0]["geometry"])
+    g = shape(json.load(open(aca() / "boundary.geojson"))["features"][0]["geometry"])
     to_utm = tf(4326, UTM)
     gu = transform(lambda a, b, z=None: to_utm.transform(a, b), g)
     W, S, E, N = gu.bounds
@@ -931,15 +1271,18 @@ def city_tiles():
         for ty in range(int(S // 1000), int(N // 1000) + 1):
             if box(tx * 1000, ty * 1000, tx * 1000 + 1000, ty * 1000 + 1000).intersects(gu):
                 tiles.append((tx, ty))
+    if ACA is not None and AC != ACA and (AC / "tiles.json").exists():   # one LiDAR part of an Arizona area: its own tiles
+        mine = set(json.load(open(AC / "tiles.json")))
+        tiles = [t for t in tiles if f"{t[0]}_{t[1]}" in mine]
     return tiles, gu
 
 
 def tile_building_counts():
-    f = AC / "tile_bcount.json"
+    f = aca() / "tile_bcount.json"
     if f.exists():
         return {tuple(map(int, k.split("_"))): v for k, v in json.load(open(f)).items()}
     from shapely import wkb
-    z = np.load(AC / "buildings.npz", allow_pickle=True)
+    z = np.load(aca() / "buildings.npz", allow_pickle=True)
     cc = np.array([wkb.loads(b).representative_point().coords[0] for b in z["wkb"]])
     ce, cn = tf(4326, UTM).transform(cc[:, 0], cc[:, 1])
     tb = {}
@@ -1086,22 +1429,53 @@ def index():
             e = pc.setdefault(c, {"holes": 0, "confirmed": 0})
             e["holes"] += 1; e["confirmed"] += h["label"] == C
         tot["per_city"] = dict(sorted(pc.items(), key=lambda kv: -kv[1]["holes"]))
-    all_tiles = tile_building_counts()
-    ct, _ = city_tiles()
-    tot["tiles_total"] = len([t for t in ct if t in all_tiles])
-    U_ = json.load(open(AC / "units.json"))["units"]
-    have_u = {f"{u['x']}_{u['y']}" for u in U_}
-    idx_u = unit_index()
-    done_ids = {t["id"] for t in tiles}
-    nocov = [f"{a}_{b}" for a, b in ct if (a, b) in all_tiles and f"{a}_{b}" not in done_ids
-             and (not any(f"{u['x']}_{u['y']}" in have_u for u in tile_units(a, b, U_))
-                  or (AREA == "scottsdale" and all(f"{u['x']}_{u['y']}" in idx_u for u in tile_units(a, b, U_) if u["buildings"])))]
-    tot["tiles_without_lidar_coverage"] = len(nocov)
-    tot["tiles_without_lidar_coverage_ids"] = nocov
+    if AREA in AZ_AREAS:                    # Arizona area: tile totals from its parts (one per LiDAR project)
+        pj = json.load(open(aca() / "parts.json"))
+        tot["tiles_total"] = pj["tiles_with_buildings"]
+        tot["tiles_without_lidar_coverage"] = len(pj["tiles_without_lidar"])
+        tot["tiles_without_lidar_coverage_ids"] = pj["tiles_without_lidar"]
+        tot["per_project"] = {}
+        for h in allh:
+            e = tot["per_project"].setdefault(h["lidar"]["project"], {"holes": 0, "confirmed": 0})
+            e["holes"] += 1; e["confirmed"] += h["label"] == C
+    else:
+        all_tiles = tile_building_counts()
+        ct, _ = city_tiles()
+        tot["tiles_total"] = len([t for t in ct if t in all_tiles])
+        U_ = json.load(open(AC / "units.json"))["units"]
+        have_u = {f"{u['x']}_{u['y']}" for u in U_}
+        idx_u = unit_index()
+        done_ids = {t["id"] for t in tiles}
+        nocov = [f"{a}_{b}" for a, b in ct if (a, b) in all_tiles and f"{a}_{b}" not in done_ids
+                 and (not any(f"{u['x']}_{u['y']}" in have_u for u in tile_units(a, b, U_))
+                      or (AREA == "scottsdale" and all(f"{u['x']}_{u['y']}" in idx_u for u in tile_units(a, b, U_) if u["buildings"])))]
+        tot["tiles_without_lidar_coverage"] = len(nocov)
+        tot["tiles_without_lidar_coverage_ids"] = nocov
     lane = naip_lane_pools()
     agr = agreement(allh, lane, [t["tile"] for t in tiles]) if lane else None
-    rel = str(np.load(AC / "buildings.npz", allow_pickle=True)["release"])
-    if AREA == "scottsdale":
+    rel = str(np.load(aca() / "buildings.npz", allow_pickle=True)["release"])
+    lidar_meta = {"project": PROJECT, "collection_year": 2021, "year_source": "USGS WESM collect_end (project named 2020)",
+                  "srs": "EPSG:3857 EPT, gridded in EPSG:32612"}
+    lidar_srcs = [{"name": f"USGS 3D Elevation Program LiDAR, {PROJECT} (Entwine Point Tiles on AWS)", "licence": "public domain (US Government work)",
+                   "url": f"{EPT}/ept.json"}]
+    if AREA in AZ_AREAS:
+        pj = json.load(open(aca() / "parts.json"))
+        bp = json.load(open(aca() / "boundary.geojson"))["features"][0]["properties"]
+        nm = f"{AZ_NAMES.get(AREA, AREA)} AZ water holes in airborne LiDAR (independent pool detector)"
+        area = {"place": bp.get("NAME"), "geoid": bp.get("GEOID"), "slug": AREA,
+                "boundary": "TIGER 2020 Urban Areas (TIGERweb ACS2024 layer 88) clipped to Arizona",
+                "city_field": "Census place (incorporated place, else CDP) containing the tile centre / hole centre; TIGERweb ACS2024 layers 28 + 30",
+                "lidar_choice": "per 1 km tile the newest 3DEP project covering at least half of its land in the area"}
+        bsrc = {"name": "US Census TIGER 2020 Urban Areas + 2024 Places / CDPs + States", "licence": "public domain (US Government work)",
+                "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2024/MapServer"}
+        lidar_meta = {"projects": [{k: p[k] for k in ("project", "source", "year", "density", "tiles")} for p in pj["parts"]],
+                      "year_source": "project name (_2021, _D23 = 2023)", "srs": "gridded in EPSG:32612 (0.5 m cells; 1 m on surveys under 8 points/m2)"}
+        lidar_srcs = [{"name": f"USGS 3D Elevation Program LiDAR, {p['project']} ("
+                       + ("Entwine Point Tiles on AWS" if p["source"] == "ept" else "LAZ tiles, USGS National Map") + ")",
+                       "licence": "public domain (US Government work)",
+                       "url": f"{EPT_BASE}/{p['project']}/ept.json" if p["source"] == "ept" else "https://apps.nationalmap.gov/lidar-explorer/"}
+                      for p in pj["parts"]]
+    elif AREA == "scottsdale":
         nm = "Scottsdale AZ water holes in airborne LiDAR (independent pool detector)"
         area = {"place": "Scottsdale city, AZ", "geoid": GEOID, "boundary": "TIGER 2024 Places (TIGERweb ACS2024 layer 28)"}
         bsrc = {"name": "US Census TIGER/Line 2024 Places, GEOID 0465000", "licence": "public domain (US Government work)",
@@ -1127,15 +1501,13 @@ def index():
                      "newest NAIP year (NDWI/colour test of usa/pools.py, photo registered to the holes per tile). Details: usa/research/lidar_water.md",
            "kinds": {"pool": f"{MIN_M2:g}-{POOL_MAX:g} m2", "community": f"{POOL_MAX:g}-{COMM_MAX:g} m2 (community / HOA / hotel pools, small ponds)"},
            "labels": ["water hole confirmed by photo", "water hole, photo shows covered/dark/not water", "water hole, no photo"],
-           "lidar": {"project": PROJECT, "collection_year": 2021, "year_source": "USGS WESM collect_end (project named 2020)",
-                     "srs": "EPSG:3857 EPT, gridded in EPSG:32612"},
+           "lidar": lidar_meta,
            "photo": {"source": "USDA NAIP", "years": sorted({t["naip_year"] for t in tiles if t["naip_year"]})},
            "totals": tot,
            "agreement_with_naip_lane": agr if agr else "NAIP lane output (web/app/data/pools_area/scottsdale) not available when this index was written",
            "tiles": tiles,
            "sources": [
-               {"name": f"USGS 3D Elevation Program LiDAR, {PROJECT} (Entwine Point Tiles on AWS)", "licence": "public domain (US Government work)",
-                "url": f"{EPT}/ept.json"},
+               *lidar_srcs,
                {"name": "USDA NAIP aerial imagery (Microsoft Planetary Computer 'naip')", "licence": "public domain (USDA FSA)",
                 "url": "https://planetarycomputer.microsoft.com/dataset/naip"},
                {"name": f"Overture Maps buildings, release {rel}", "licence": "ODbL 1.0 (OpenStreetMap-derived) / CDLA Permissive 2.0",
@@ -1301,15 +1673,30 @@ def main():
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--fetch-only", action="store_true")
     ap.add_argument("--crop", type=int, nargs=3)
-    ap.add_argument("--area", default="scottsdale", choices=["scottsdale", "phoenix_metro"])
+    ap.add_argument("--area", default="scottsdale", choices=["scottsdale", "phoenix_metro", *AZ_AREAS])
     ap.add_argument("--ac-dir", default="", help="override the area cache dir name (staging a re-prep)")
     ap.add_argument("--fetcher", default="", help="name of this fetch process (several may share one area)")
     a = ap.parse_args()
     global FETCHER
     FETCHER = a.fetcher
     CACHE.mkdir(parents=True, exist_ok=True)
-    global AREA, AC, OUT
+    global AREA, AC, OUT, ACA
     AREA = a.area
+    if AREA in AZ_AREAS:                     # Arizona area: prep and index run on the whole area, fetch/detect per LiDAR part
+        ACA = AC = CACHE / AREA
+        OUT = ROOT / "web" / "app" / "data" / "pools_area" / f"{AREA}_lidar"
+        AC.mkdir(parents=True, exist_ok=True)
+        if a.cmd == "prep":
+            prep_az(AREA)
+        elif a.cmd == "index":
+            index()
+        elif a.cmd in ("fetch", "detect"):
+            for part in az_parts(AREA):
+                use_part(AREA, part)
+                fetch(a.n, a.threads, set(a.keys) or None) if a.cmd == "fetch" else detect(set(a.keys) or None, a.force)
+        else:
+            raise SystemExit(f"{a.cmd} is not supported for Arizona areas (use usa/cloud_scan.py)")
+        return
     if AREA != "scottsdale":
         AC = CACHE / (a.ac_dir or AREA)
         OUT = ROOT / "web" / "app" / "data" / "pools_area" / f"{AREA}_lidar"
