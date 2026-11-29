@@ -109,6 +109,31 @@ def finalize(town):
         {"name": b["source"], "licence": "public domain (US Government work)",
          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2024/MapServer/88"}]
     d["method"] = "usa/research/pools_area_scottsdale.md (same NAIP detector, run by usa/pools_naip_towns.py)"
+    # stricter keep rule for these towns: without LiDAR there is no 'no laser return' test, and canyon shade, creeks and
+    # stock tanks (Oak Creek, Sedona) pass the desert photo rules as 'dark' water. Keep a pool only if a building is within
+    # 30 m (kind residential / community) and it shows clear pool water (blue, turquoise or algae green) on the newest flight.
+    POOLISH = {"clean_blue", "turquoise", "green_algae"}
+    newest = d["snapshots"][-1]["id"]
+    kept = dropped = green_now = 0
+    for t in d["tiles"]:
+        if not t.get("file"):
+            continue
+        tf_ = PAZ.OUT / t["file"]
+        doc = json.load(open(tf_))
+        keep = [p for p in doc["pools"] if p["kind"] != "unknown" and p["states"].get(newest) in POOLISH]
+        dropped += len(doc["pools"]) - len(keep)
+        kept += len(keep)
+        green_now += sum(p["latest_state"] == "green_algae" for p in keep)
+        doc["pools"] = keep
+        doc["counts"]["pools"] = len(keep)
+        t["counts"]["pools"] = len(keep)
+        if keep:
+            json.dump(doc, open(tf_, "w", encoding="utf-8"), separators=(",", ":"))
+        else:
+            tf_.unlink(missing_ok=True); t["file"] = None
+    d["totals"].update(pools=kept, green_now=green_now, dropped_by_town_rule=dropped)
+    d["keep_rule"] = ("photo-only towns: a building within 30 m and clear pool water (blue, turquoise or algae green) on the "
+                      f"newest NAIP flight ({newest}); counts other than pools / green_now are before this rule")
     d["lidar_note"] = "Photo-only: this area's newest LiDAR (2023, USGS National Map LAZ) could not be downloaded."
     json.dump(d, open(f, "w", encoding="utf-8"), separators=(",", ":"))
     return idx
