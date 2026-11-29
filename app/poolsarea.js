@@ -42,6 +42,18 @@
     }
     return best;
   };
+  // published tiles are compacted (usa/compact_pools.py, v2): rebuild the full hole objects the rest of the viewer uses
+  const unpackV2 = (j) => {
+    if (!j || j.v !== 2) return j;
+    const T = j.T, val = (x, i) => (x[i] >= 0 ? T[i][x[i]] : undefined);
+    j.holes = j.holes.map((h) => {
+      const [cx, cy] = h.c, kx = 111320 * Math.cos((cy * Math.PI) / 180) * 10, ky = 1105740, ring = [];
+      for (let i = 0; i + 1 < h.r.length; i += 2) ring.push([cx + h.r[i] / kx, cy + h.r[i + 1] / ky]);
+      const x = h.x, photo = val(x, 3) === undefined && val(x, 4) === undefined ? null : { verdict: val(x, 3), state: val(x, 4), date: val(x, 5), year: val(x, 6) };
+      return { id: h.i, ring, area_m2: h.a, centre: h.c, city: val(x, 0), kind: val(x, 1), label: val(x, 2), photo, lidar: { project: val(x, 7), year: val(x, 8) } };
+    });
+    return j;
+  };
   const holeState = (o) => { const ph = o.photo || {}; return /water/.test(ph.verdict || "") || /confirmed/.test(o.label || "") ? (ph.state || "clean_blue") : null; };
   const pState = (o) => o.akind === "holes" ? holeState(o) : o.latest_state;
   // filter groups (latest photo): what a pool-service crew cares about
@@ -102,7 +114,7 @@
       const key = k + "/" + id, t = { state: "loading", list: [] }; this.tiles.set(key, t);
       try {
         const r = await fetch(`data/pools_area/${k}/${file}`); if (!r.ok) throw new Error("HTTP " + r.status);
-        const j = await r.json(), area = AREAS.find((a) => a.slug === k);
+        const j = unpackV2(await r.json()), area = AREAS.find((a) => a.slug === k);
         t.list = (area.kind === "holes" ? j.holes || [] : j.pools || []).filter((p) => p.ring && p.ring.length > 2).map((p) => ({ ...p, area: k, akind: area.kind, snaps: j.snapshots }));
         t.state = "ok";
       } catch (e) { t.state = "err"; t.err = e.message; }

@@ -1,0 +1,1 @@
+{"tile":[364,3702],"crs_tile":"EPSG:32612 1 km","naip":null,"stats":{"units":["48_162","49_162","48_163","48_164","49_164"],"density_ppm2_median":11.9,"buildings":95,"rejected":{"outside_city":5},"candidates":0,"t":{"assemble":0.7,"holes":1.4,"naip":1.4,"photo":1.4},"holes":0,"confirmed":0},"v":2,"T":[[],[],[],[],[],[],[],[],[]],"holes":[]}
