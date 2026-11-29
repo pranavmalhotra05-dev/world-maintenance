@@ -1,6 +1,6 @@
 {
  "name": "Phoenix metro AZ water holes in airborne LiDAR (independent pool detector)",
- "generated": "2026-11-29T02:43:22+00:00",
+ "generated": "2026-11-29T02:54:07+00:00",
  "status": "partial (densest residential tiles first)",
  "area": {
   "place": "Phoenix West--Goodyear--Avondale, AZ Urban Area + Phoenix--Mesa--Scottsdale, AZ Urban Area",
@@ -35,54 +35,58 @@
   ]
  },
  "totals": {
-  "tiles_done": 3579,
-  "holes": 370031,
-  "confirmed_by_photo": 326530,
-  "photo_not_water": 43491,
+  "tiles_done": 3745,
+  "holes": 391458,
+  "confirmed_by_photo": 345785,
+  "photo_not_water": 45663,
   "no_photo": 10,
-  "pool": 368454,
-  "community": 1577,
-  "confirmed_pool": 325681,
-  "confirmed_community": 849,
+  "pool": 389791,
+  "community": 1667,
+  "confirmed_pool": 344898,
+  "confirmed_community": 887,
   "photo_verdicts": {
-   "water": 314762,
-   "dark_or_shadow": 13744,
-   "not_water_vegetation": 7231,
-   "covered_or_empty": 22490,
-   "not_water": 26,
-   "water_green_or_weak": 11768,
+   "water": 333271,
+   "dark_or_shadow": 14738,
+   "not_water_vegetation": 7603,
+   "covered_or_empty": 23293,
+   "not_water": 29,
+   "water_green_or_weak": 12514,
    "no_photo": 10
   },
-  "lidar_units_read": 2539,
-  "lidar_points_read": 20861407548,
-  "lidar_bytes_read": 148266021409,
+  "lidar_units_read": 2557,
+  "lidar_points_read": 20994916292,
+  "lidar_bytes_read": 149206979647,
   "candidates_rejected": {
-   "too_large": 2149,
-   "outside_city": 3447,
-   "not_compact": 4158,
-   "under_roof": 613,
-   "not_surrounded": 1010,
-   "elevated_surface": 676,
-   "touches_window": 80,
-   "low_density_area": 15,
-   "edge_of_coverage": 60
+   "too_large": 2370,
+   "outside_city": 3517,
+   "not_compact": 4337,
+   "under_roof": 625,
+   "not_surrounded": 1058,
+   "elevated_surface": 688,
+   "touches_window": 89,
+   "low_density_area": 18,
+   "edge_of_coverage": 61
   },
   "per_city": {
    "Phoenix": {
-    "holes": 113375,
-    "confirmed": 97242
+    "holes": 117052,
+    "confirmed": 100582
    },
    "Scottsdale": {
-    "holes": 45392,
-    "confirmed": 41345
+    "holes": 45623,
+    "confirmed": 41538
    },
    "Mesa": {
     "holes": 38583,
     "confirmed": 34540
    },
+   "Chandler": {
+    "holes": 31792,
+    "confirmed": 28550
+   },
    "Gilbert": {
-    "holes": 30736,
-    "confirmed": 28185
+    "holes": 31715,
+    "confirmed": 29128
    },
    "Glendale": {
     "holes": 21048,
@@ -92,21 +96,17 @@
     "holes": 17879,
     "confirmed": 16025
    },
-   "Chandler": {
-    "holes": 17103,
-    "confirmed": 15344
-   },
    "Tempe": {
     "holes": 14310,
     "confirmed": 12432
    },
+   "unincorporated": {
+    "holes": 11587,
+    "confirmed": 9909
+   },
    "Surprise": {
     "holes": 11514,
     "confirmed": 10347
-   },
-   "unincorporated": {
-    "holes": 11123,
-    "confirmed": 9517
    },
    "Goodyear": {
     "holes": 7318,
@@ -136,6 +136,10 @@
     "holes": 2832,
     "confirmed": 2569
    },
+   "New River": {
+    "holes": 1384,
+    "confirmed": 1259
+   },
    "Sun City West": {
     "holes": 1369,
     "confirmed": 1252
@@ -148,6 +152,10 @@
     "holes": 1255,
     "confirmed": 1113
    },
+   "Carefree": {
+    "holes": 1165,
+    "confirmed": 1107
+   },
    "Sun City": {
     "holes": 1069,
     "confirmed": 962
@@ -156,13 +164,9 @@
     "holes": 1058,
     "confirmed": 912
    },
-   "Carefree": {
-    "holes": 1014,
-    "confirmed": 962
-   },
-   "New River": {
-    "holes": 996,
-    "confirmed": 902
+   "Sun Lakes": {
+    "holes": 1040,
+    "confirmed": 835
    },
    "El Mirage": {
     "holes": 989,
@@ -176,13 +180,9 @@
     "holes": 543,
     "confirmed": 478
    },
-   "Sun Lakes": {
-    "holes": 220,
-    "confirmed": 177
-   },
    "Tolleson": {
-    "holes": 130,
-    "confirmed": 74
+    "holes": 158,
+    "confirmed": 95
    },
    "Youngtown": {
     "holes": 106,
@@ -209,16 +209,16 @@
   ]
  },
  "agreement_with_naip_lane": {
-  "tiles_in_common": 312,
-  "lidar_holes": 47100,
-  "lidar_confirmed": 42860,
-  "naip_pools": 39364,
+  "tiles_in_common": 317,
+  "lidar_holes": 47360,
+  "lidar_confirmed": 43088,
+  "naip_pools": 39589,
   "lidar_holes_matched_by_naip_within_5m": 0.756,
-  "naip_pools_matched_by_lidar_hole_within_5m": 0.898,
-  "naip_pools_with_water_2021": 39070,
+  "naip_pools_matched_by_lidar_hole_within_5m": 0.897,
+  "naip_pools_with_water_2021": 39292,
   "naip_pools_with_water_2021_matched_by_lidar_hole_within_5m": 0.904,
   "lidar_confirmed_matched_by_naip_within_5m": 0.825,
-  "naip_pools_matched_by_lidar_confirmed_within_5m": 0.892
+  "naip_pools_matched_by_lidar_confirmed_within_5m": 0.891
  },
  "tiles": [
   {
@@ -20326,6 +20326,36 @@
    "rejected": {}
   },
   {
+   "id": "384_3697",
+   "bbox": [
+    -112.247595,
+    33.406064,
+    -112.236714,
+    33.415189
+   ],
+   "status": "done",
+   "city": "Phoenix",
+   "tile": [
+    384,
+    3697
+   ],
+   "file": "384_3697.json",
+   "holes": 5,
+   "confirmed": 2,
+   "not_water": 3,
+   "community": 1,
+   "density_ppm2": 12.5,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.5,
+    0.0
+   ],
+   "rejected": {
+    "outside_city": 17,
+    "not_compact": 15
+   }
+  },
+  {
    "id": "384_3698",
    "bbox": [
     -112.247724,
@@ -20375,6 +20405,146 @@
    "naip_year": 2025,
    "naip_shift_m": [
     0.0,
+    0.0
+   ],
+   "rejected": {}
+  },
+  {
+   "id": "384_3700",
+   "bbox": [
+    -112.247982,
+    33.433117,
+    -112.237098,
+    33.442242
+   ],
+   "status": "done",
+   "city": "Tolleson",
+   "tile": [
+    384,
+    3700
+   ],
+   "file": "384_3700.json",
+   "holes": 15,
+   "confirmed": 15,
+   "not_water": 0,
+   "community": 0,
+   "density_ppm2": 12.0,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {}
+  },
+  {
+   "id": "384_3701",
+   "bbox": [
+    -112.248111,
+    33.442134,
+    -112.237226,
+    33.45126
+   ],
+   "status": "done",
+   "city": "Tolleson",
+   "tile": [
+    384,
+    3701
+   ],
+   "file": "384_3701.json",
+   "holes": 8,
+   "confirmed": 7,
+   "not_water": 1,
+   "community": 1,
+   "density_ppm2": 12.2,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 5
+   }
+  },
+  {
+   "id": "384_3702",
+   "bbox": [
+    -112.248241,
+    33.451152,
+    -112.237354,
+    33.460277
+   ],
+   "status": "done",
+   "city": "Tolleson",
+   "tile": [
+    384,
+    3702
+   ],
+   "file": "384_3702.json",
+   "holes": 17,
+   "confirmed": 12,
+   "not_water": 5,
+   "community": 0,
+   "density_ppm2": 12.0,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 1,
+    "touches_window": 1
+   }
+  },
+  {
+   "id": "384_3703",
+   "bbox": [
+    -112.24837,
+    33.460169,
+    -112.237482,
+    33.469295
+   ],
+   "status": "done",
+   "city": "Tolleson",
+   "tile": [
+    384,
+    3703
+   ],
+   "file": "384_3703.json",
+   "holes": 41,
+   "confirmed": 29,
+   "not_water": 12,
+   "community": 0,
+   "density_ppm2": 12.1,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.5,
+    0.0
+   ],
+   "rejected": {}
+  },
+  {
+   "id": "384_3704",
+   "bbox": [
+    -112.248499,
+    33.469187,
+    -112.23761,
+    33.478312
+   ],
+   "status": "done",
+   "city": "Phoenix",
+   "tile": [
+    384,
+    3704
+   ],
+   "file": "384_3704.json",
+   "holes": 105,
+   "confirmed": 80,
+   "not_water": 25,
+   "community": 0,
+   "density_ppm2": 14.1,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.5,
     0.0
    ],
    "rejected": {}
@@ -22376,6 +22546,123 @@
    }
   },
   {
+   "id": "386_3694",
+   "bbox": [
+    -112.225709,
+    33.379225,
+    -112.214834,
+    33.388348
+   ],
+   "status": "done",
+   "city": "Phoenix",
+   "tile": [
+    386,
+    3694
+   ],
+   "file": "386_3694.json",
+   "holes": 83,
+   "confirmed": 77,
+   "not_water": 6,
+   "community": 0,
+   "density_ppm2": 13.8,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -0.5,
+    0.0
+   ],
+   "rejected": {
+    "outside_city": 1
+   }
+  },
+  {
+   "id": "386_3695",
+   "bbox": [
+    -112.225836,
+    33.388243,
+    -112.21496,
+    33.397366
+   ],
+   "status": "done",
+   "city": "unincorporated",
+   "tile": [
+    386,
+    3695
+   ],
+   "file": "386_3695.json",
+   "holes": 1,
+   "confirmed": 1,
+   "not_water": 0,
+   "community": 0,
+   "density_ppm2": 12.4,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -4.0,
+    -4.0
+   ],
+   "rejected": {
+    "outside_city": 6
+   }
+  },
+  {
+   "id": "386_3696",
+   "bbox": [
+    -112.225962,
+    33.39726,
+    -112.215085,
+    33.406384
+   ],
+   "status": "done",
+   "city": "unincorporated",
+   "tile": [
+    386,
+    3696
+   ],
+   "file": "386_3696.json",
+   "holes": 1,
+   "confirmed": 1,
+   "not_water": 0,
+   "community": 0,
+   "density_ppm2": 16.8,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    4.0,
+    -0.5
+   ],
+   "rejected": {
+    "too_large": 1,
+    "outside_city": 6
+   }
+  },
+  {
+   "id": "386_3697",
+   "bbox": [
+    -112.226089,
+    33.406278,
+    -112.215211,
+    33.415402
+   ],
+   "status": "done",
+   "city": "Phoenix",
+   "tile": [
+    386,
+    3697
+   ],
+   "file": "386_3697.json",
+   "holes": 89,
+   "confirmed": 51,
+   "not_water": 38,
+   "community": 0,
+   "density_ppm2": 12.7,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.5,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 1
+   }
+  },
+  {
    "id": "386_3698",
    "bbox": [
     -112.226216,
@@ -22401,6 +22688,142 @@
     0.0
    ],
    "rejected": {}
+  },
+  {
+   "id": "386_3699",
+   "bbox": [
+    -112.226343,
+    33.424313,
+    -112.215462,
+    33.433437
+   ],
+   "status": "done",
+   "city": "Phoenix",
+   "tile": [
+    386,
+    3699
+   ],
+   "file": "386_3699.json",
+   "holes": 3,
+   "confirmed": 0,
+   "not_water": 3,
+   "community": 0,
+   "density_ppm2": 12.0,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -4.0,
+    -4.0
+   ],
+   "rejected": {}
+  },
+  {
+   "id": "386_3700",
+   "bbox": [
+    -112.22647,
+    33.433331,
+    -112.215588,
+    33.442455
+   ],
+   "status": "done",
+   "city": "Phoenix",
+   "tile": [
+    386,
+    3700
+   ],
+   "file": "386_3700.json",
+   "holes": 0,
+   "confirmed": 0,
+   "not_water": 0,
+   "community": 0,
+   "density_ppm2": 12.2,
+   "naip_year": null,
+   "naip_shift_m": null,
+   "rejected": {}
+  },
+  {
+   "id": "386_3701",
+   "bbox": [
+    -112.226597,
+    33.442349,
+    -112.215713,
+    33.451472
+   ],
+   "status": "done",
+   "city": "Phoenix",
+   "tile": [
+    386,
+    3701
+   ],
+   "file": "386_3701.json",
+   "holes": 20,
+   "confirmed": 1,
+   "not_water": 19,
+   "community": 0,
+   "density_ppm2": 12.2,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -4.0,
+    -4.0
+   ],
+   "rejected": {
+    "not_compact": 21
+   }
+  },
+  {
+   "id": "386_3702",
+   "bbox": [
+    -112.226724,
+    33.451366,
+    -112.215839,
+    33.46049
+   ],
+   "status": "done",
+   "city": "Phoenix",
+   "tile": [
+    386,
+    3702
+   ],
+   "file": "386_3702.json",
+   "holes": 1,
+   "confirmed": 0,
+   "not_water": 1,
+   "community": 0,
+   "density_ppm2": 12.0,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -4.0,
+    -4.0
+   ],
+   "rejected": {}
+  },
+  {
+   "id": "386_3703",
+   "bbox": [
+    -112.226851,
+    33.460384,
+    -112.215965,
+    33.469508
+   ],
+   "status": "done",
+   "city": "Phoenix",
+   "tile": [
+    386,
+    3703
+   ],
+   "file": "386_3703.json",
+   "holes": 21,
+   "confirmed": 15,
+   "not_water": 6,
+   "community": 0,
+   "density_ppm2": 12.1,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -0.5,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 4
+   }
   },
   {
    "id": "386_3704",
@@ -23283,6 +23706,62 @@
    "density_ppm2": 13.9,
    "naip_year": null,
    "naip_shift_m": null,
+   "rejected": {}
+  },
+  {
+   "id": "387_3692",
+   "bbox": [
+    -112.214709,
+    33.361295,
+    -112.203837,
+    33.370417
+   ],
+   "status": "done",
+   "city": "Phoenix",
+   "tile": [
+    387,
+    3692
+   ],
+   "file": "387_3692.json",
+   "holes": 1,
+   "confirmed": 0,
+   "not_water": 1,
+   "community": 0,
+   "density_ppm2": 12.0,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -4.0,
+    -4.0
+   ],
+   "rejected": {
+    "outside_city": 6
+   }
+  },
+  {
+   "id": "387_3693",
+   "bbox": [
+    -112.214834,
+    33.370313,
+    -112.203961,
+    33.379435
+   ],
+   "status": "done",
+   "city": "Phoenix",
+   "tile": [
+    387,
+    3693
+   ],
+   "file": "387_3693.json",
+   "holes": 115,
+   "confirmed": 107,
+   "not_water": 8,
+   "community": 0,
+   "density_ppm2": 13.4,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -0.5,
+    0.0
+   ],
    "rejected": {}
   },
   {
@@ -36789,6 +37268,33 @@
    }
   },
   {
+   "id": "397_3684",
+   "bbox": [
+    -112.106318,
+    33.290154,
+    -112.095466,
+    33.299268
+   ],
+   "status": "done",
+   "city": "Phoenix",
+   "tile": [
+    397,
+    3684
+   ],
+   "file": "397_3684.json",
+   "holes": 154,
+   "confirmed": 149,
+   "not_water": 5,
+   "community": 0,
+   "density_ppm2": 12.9,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {}
+  },
+  {
    "id": "397_3685",
    "bbox": [
     -112.106432,
@@ -38396,6 +38902,33 @@
    "rejected": {}
   },
   {
+   "id": "398_3685",
+   "bbox": [
+    -112.095692,
+    33.299268,
+    -112.08484,
+    33.30838
+   ],
+   "status": "done",
+   "city": "Phoenix",
+   "tile": [
+    398,
+    3685
+   ],
+   "file": "398_3685.json",
+   "holes": 293,
+   "confirmed": 285,
+   "not_water": 8,
+   "community": 0,
+   "density_ppm2": 13.9,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {}
+  },
+  {
    "id": "398_3690",
    "bbox": [
     -112.096256,
@@ -39973,6 +40506,33 @@
     "too_large": 2,
     "outside_city": 7
    }
+  },
+  {
+   "id": "399_3684",
+   "bbox": [
+    -112.08484,
+    33.290343,
+    -112.07399,
+    33.299455
+   ],
+   "status": "done",
+   "city": "Phoenix",
+   "tile": [
+    399,
+    3684
+   ],
+   "file": "399_3684.json",
+   "holes": 177,
+   "confirmed": 174,
+   "not_water": 3,
+   "community": 0,
+   "density_ppm2": 13.7,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {}
   },
   {
    "id": "399_3685",
@@ -42821,6 +43381,33 @@
    }
   },
   {
+   "id": "400_3740",
+   "bbox": [
+    -112.080369,
+    33.795444,
+    -112.069454,
+    33.804556
+   ],
+   "status": "done",
+   "city": "New River",
+   "tile": [
+    400,
+    3740
+   ],
+   "file": "400_3740.json",
+   "holes": 12,
+   "confirmed": 11,
+   "not_water": 1,
+   "community": 0,
+   "density_ppm2": 13.4,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {}
+  },
+  {
    "id": "400_3741",
    "bbox": [
     -112.080482,
@@ -42931,6 +43518,35 @@
    "rejected": {
     "not_compact": 1,
     "not_surrounded": 1
+   }
+  },
+  {
+   "id": "400_3746",
+   "bbox": [
+    -112.08105,
+    33.84955,
+    -112.070128,
+    33.858661
+   ],
+   "status": "done",
+   "city": "New River",
+   "tile": [
+    400,
+    3746
+   ],
+   "file": "400_3746.json",
+   "holes": 10,
+   "confirmed": 10,
+   "not_water": 0,
+   "community": 0,
+   "density_ppm2": 14.1,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.5,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 2
    }
   },
   {
@@ -44204,6 +44820,35 @@
    "rejected": {}
   },
   {
+   "id": "401_3739",
+   "bbox": [
+    -112.069454,
+    33.786521,
+    -112.058542,
+    33.795631
+   ],
+   "status": "done",
+   "city": "unincorporated",
+   "tile": [
+    401,
+    3739
+   ],
+   "file": "401_3739.json",
+   "holes": 12,
+   "confirmed": 12,
+   "not_water": 0,
+   "community": 0,
+   "density_ppm2": 15.6,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.5,
+    0.0
+   ],
+   "rejected": {
+    "outside_city": 3
+   }
+  },
+  {
    "id": "401_3740",
    "bbox": [
     -112.069567,
@@ -44229,6 +44874,145 @@
     0.0
    ],
    "rejected": {}
+  },
+  {
+   "id": "401_3741",
+   "bbox": [
+    -112.069679,
+    33.804556,
+    -112.058765,
+    33.813667
+   ],
+   "status": "done",
+   "city": "New River",
+   "tile": [
+    401,
+    3741
+   ],
+   "file": "401_3741.json",
+   "holes": 45,
+   "confirmed": 38,
+   "not_water": 7,
+   "community": 0,
+   "density_ppm2": 13.1,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 1
+   }
+  },
+  {
+   "id": "401_3742",
+   "bbox": [
+    -112.069791,
+    33.813573,
+    -112.058876,
+    33.822684
+   ],
+   "status": "done",
+   "city": "New River",
+   "tile": [
+    401,
+    3742
+   ],
+   "file": "401_3742.json",
+   "holes": 20,
+   "confirmed": 19,
+   "not_water": 1,
+   "community": 0,
+   "density_ppm2": 12.8,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.5,
+    0.0
+   ],
+   "rejected": {}
+  },
+  {
+   "id": "401_3743",
+   "bbox": [
+    -112.069903,
+    33.822591,
+    -112.058987,
+    33.831702
+   ],
+   "status": "done",
+   "city": "New River",
+   "tile": [
+    401,
+    3743
+   ],
+   "file": "401_3743.json",
+   "holes": 72,
+   "confirmed": 70,
+   "not_water": 2,
+   "community": 0,
+   "density_ppm2": 13.6,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {}
+  },
+  {
+   "id": "401_3744",
+   "bbox": [
+    -112.070016,
+    33.831609,
+    -112.059098,
+    33.84072
+   ],
+   "status": "done",
+   "city": "New River",
+   "tile": [
+    401,
+    3744
+   ],
+   "file": "401_3744.json",
+   "holes": 97,
+   "confirmed": 91,
+   "not_water": 6,
+   "community": 0,
+   "density_ppm2": 14.6,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.5,
+    0.0
+   ],
+   "rejected": {}
+  },
+  {
+   "id": "401_3745",
+   "bbox": [
+    -112.070128,
+    33.840626,
+    -112.059209,
+    33.849737
+   ],
+   "status": "done",
+   "city": "New River",
+   "tile": [
+    401,
+    3745
+   ],
+   "file": "401_3745.json",
+   "holes": 52,
+   "confirmed": 48,
+   "not_water": 4,
+   "community": 0,
+   "density_ppm2": 14.5,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "under_roof": 1
+   }
   },
   {
    "id": "401_3746",
@@ -45527,6 +46311,33 @@
    "rejected": {}
   },
   {
+   "id": "402_3738",
+   "bbox": [
+    -112.058542,
+    33.777596,
+    -112.047633,
+    33.786706
+   ],
+   "status": "done",
+   "city": "Phoenix",
+   "tile": [
+    402,
+    3738
+   ],
+   "file": "402_3738.json",
+   "holes": 6,
+   "confirmed": 6,
+   "not_water": 0,
+   "community": 0,
+   "density_ppm2": 13.9,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -0.5,
+    -0.5
+   ],
+   "rejected": {}
+  },
+  {
    "id": "402_3739",
    "bbox": [
     -112.058653,
@@ -45554,6 +46365,33 @@
    "rejected": {
     "outside_city": 4
    }
+  },
+  {
+   "id": "402_3740",
+   "bbox": [
+    -112.058765,
+    33.795631,
+    -112.047852,
+    33.804741
+   ],
+   "status": "done",
+   "city": "New River",
+   "tile": [
+    402,
+    3740
+   ],
+   "file": "402_3740.json",
+   "holes": 18,
+   "confirmed": 17,
+   "not_water": 1,
+   "community": 0,
+   "density_ppm2": 12.8,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -0.5,
+    -0.5
+   ],
+   "rejected": {}
   },
   {
    "id": "402_3741",
@@ -45692,6 +46530,30 @@
     0.0,
     -0.5
    ],
+   "rejected": {}
+  },
+  {
+   "id": "402_3746",
+   "bbox": [
+    -112.059432,
+    33.849737,
+    -112.048513,
+    33.858847
+   ],
+   "status": "done",
+   "city": "New River",
+   "tile": [
+    402,
+    3746
+   ],
+   "file": "402_3746.json",
+   "holes": 0,
+   "confirmed": 0,
+   "not_water": 0,
+   "community": 0,
+   "density_ppm2": 14.1,
+   "naip_year": null,
+   "naip_shift_m": null,
    "rejected": {}
   },
   {
@@ -46927,6 +47789,201 @@
    "naip_shift_m": [
     0.0,
     -0.5
+   ],
+   "rejected": {}
+  },
+  {
+   "id": "403_3742",
+   "bbox": [
+    -112.048182,
+    33.813759,
+    -112.037269,
+    33.822868
+   ],
+   "status": "done",
+   "city": "New River",
+   "tile": [
+    403,
+    3742
+   ],
+   "file": "403_3742.json",
+   "holes": 29,
+   "confirmed": 27,
+   "not_water": 2,
+   "community": 0,
+   "density_ppm2": 13.4,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -0.5,
+    -0.5
+   ],
+   "rejected": {
+    "outside_city": 7
+   }
+  },
+  {
+   "id": "403_3743",
+   "bbox": [
+    -112.048292,
+    33.822777,
+    -112.037378,
+    33.831886
+   ],
+   "status": "done",
+   "city": "New River",
+   "tile": [
+    403,
+    3743
+   ],
+   "file": "403_3743.json",
+   "holes": 31,
+   "confirmed": 25,
+   "not_water": 6,
+   "community": 0,
+   "density_ppm2": 13.6,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -0.5,
+    -0.5
+   ],
+   "rejected": {}
+  },
+  {
+   "id": "403_3744",
+   "bbox": [
+    -112.048403,
+    33.831794,
+    -112.037487,
+    33.840903
+   ],
+   "status": "done",
+   "city": "New River",
+   "tile": [
+    403,
+    3744
+   ],
+   "file": "403_3744.json",
+   "holes": 13,
+   "confirmed": 12,
+   "not_water": 1,
+   "community": 0,
+   "density_ppm2": 14.2,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -0.5,
+    0.0
+   ],
+   "rejected": {
+    "outside_city": 7
+   }
+  },
+  {
+   "id": "404_3684",
+   "bbox": [
+    -112.031142,
+    33.2908,
+    -112.020298,
+    33.299908
+   ],
+   "status": "done",
+   "city": "Phoenix",
+   "tile": [
+    404,
+    3684
+   ],
+   "file": "404_3684.json",
+   "holes": 227,
+   "confirmed": 212,
+   "not_water": 15,
+   "community": 0,
+   "density_ppm2": 13.3,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {}
+  },
+  {
+   "id": "404_3685",
+   "bbox": [
+    -112.031249,
+    33.299819,
+    -112.020403,
+    33.308926
+   ],
+   "status": "done",
+   "city": "Phoenix",
+   "tile": [
+    404,
+    3685
+   ],
+   "file": "404_3685.json",
+   "holes": 337,
+   "confirmed": 323,
+   "not_water": 14,
+   "community": 2,
+   "density_ppm2": 15.2,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 1
+   }
+  },
+  {
+   "id": "404_3686",
+   "bbox": [
+    -112.031355,
+    33.308837,
+    -112.020508,
+    33.317945
+   ],
+   "status": "done",
+   "city": "Phoenix",
+   "tile": [
+    404,
+    3686
+   ],
+   "file": "404_3686.json",
+   "holes": 322,
+   "confirmed": 305,
+   "not_water": 17,
+   "community": 2,
+   "density_ppm2": 15.6,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {}
+  },
+  {
+   "id": "404_3687",
+   "bbox": [
+    -112.031461,
+    33.317856,
+    -112.020613,
+    33.326963
+   ],
+   "status": "done",
+   "city": "Phoenix",
+   "tile": [
+    404,
+    3687
+   ],
+   "file": "404_3687.json",
+   "holes": 36,
+   "confirmed": 35,
+   "not_water": 1,
+   "community": 0,
+   "density_ppm2": 16.0,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
    ],
    "rejected": {}
   },
@@ -48228,6 +49285,33 @@
    }
   },
   {
+   "id": "405_3688",
+   "bbox": [
+    -112.020823,
+    33.326963,
+    -112.009975,
+    33.336069
+   ],
+   "status": "done",
+   "city": "Phoenix",
+   "tile": [
+    405,
+    3688
+   ],
+   "file": "405_3688.json",
+   "holes": 115,
+   "confirmed": 105,
+   "not_water": 10,
+   "community": 0,
+   "density_ppm2": 17.3,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {}
+  },
+  {
    "id": "405_3689",
    "bbox": [
     -112.020929,
@@ -49372,6 +50456,60 @@
    }
   },
   {
+   "id": "406_3683",
+   "bbox": [
+    -112.009559,
+    33.281958,
+    -111.998718,
+    33.291064
+   ],
+   "status": "done",
+   "city": "unincorporated",
+   "tile": [
+    406,
+    3683
+   ],
+   "file": "406_3683.json",
+   "holes": 0,
+   "confirmed": 0,
+   "not_water": 0,
+   "community": 0,
+   "density_ppm2": 11.8,
+   "naip_year": null,
+   "naip_shift_m": null,
+   "rejected": {}
+  },
+  {
+   "id": "406_3684",
+   "bbox": [
+    -112.009663,
+    33.290977,
+    -111.998821,
+    33.300082
+   ],
+   "status": "done",
+   "city": "Phoenix",
+   "tile": [
+    406,
+    3684
+   ],
+   "file": "406_3684.json",
+   "holes": 519,
+   "confirmed": 427,
+   "not_water": 92,
+   "community": 0,
+   "density_ppm2": 13.8,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 3,
+    "not_surrounded": 1
+   }
+  },
+  {
    "id": "406_3685",
    "bbox": [
     -112.009767,
@@ -49401,6 +50539,62 @@
    }
   },
   {
+   "id": "406_3686",
+   "bbox": [
+    -112.009871,
+    33.309014,
+    -111.999026,
+    33.318119
+   ],
+   "status": "done",
+   "city": "Phoenix",
+   "tile": [
+    406,
+    3686
+   ],
+   "file": "406_3686.json",
+   "holes": 144,
+   "confirmed": 135,
+   "not_water": 9,
+   "community": 0,
+   "density_ppm2": 13.9,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.5,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 2
+   }
+  },
+  {
+   "id": "406_3687",
+   "bbox": [
+    -112.009975,
+    33.318032,
+    -111.999129,
+    33.327138
+   ],
+   "status": "done",
+   "city": "Phoenix",
+   "tile": [
+    406,
+    3687
+   ],
+   "file": "406_3687.json",
+   "holes": 346,
+   "confirmed": 330,
+   "not_water": 16,
+   "community": 0,
+   "density_ppm2": 15.4,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.5,
+    0.0
+   ],
+   "rejected": {}
+  },
+  {
    "id": "406_3688",
    "bbox": [
     -112.010079,
@@ -49426,6 +50620,35 @@
     0.0
    ],
    "rejected": {}
+  },
+  {
+   "id": "406_3689",
+   "bbox": [
+    -112.010183,
+    33.336069,
+    -111.999335,
+    33.345175
+   ],
+   "status": "done",
+   "city": "Phoenix",
+   "tile": [
+    406,
+    3689
+   ],
+   "file": "406_3689.json",
+   "holes": 234,
+   "confirmed": 223,
+   "not_water": 11,
+   "community": 0,
+   "density_ppm2": 16.3,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.5,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 1
+   }
   },
   {
    "id": "406_3692",
@@ -50567,6 +51790,33 @@
    "not_water": 3,
    "community": 1,
    "density_ppm2": 14.0,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.5,
+    0.0
+   ],
+   "rejected": {}
+  },
+  {
+   "id": "407_3688",
+   "bbox": [
+    -111.999335,
+    33.327138,
+    -111.988489,
+    33.336242
+   ],
+   "status": "done",
+   "city": "Phoenix",
+   "tile": [
+    407,
+    3688
+   ],
+   "file": "407_3688.json",
+   "holes": 286,
+   "confirmed": 265,
+   "not_water": 21,
+   "community": 0,
+   "density_ppm2": 13.8,
    "naip_year": 2025,
    "naip_shift_m": [
     0.5,
@@ -65876,6 +67126,372 @@
    }
   },
   {
+   "id": "416_3674",
+   "bbox": [
+    -111.901338,
+    33.201614,
+    -111.890518,
+    33.21071
+   ],
+   "status": "done",
+   "city": "unincorporated",
+   "tile": [
+    416,
+    3674
+   ],
+   "file": "416_3674.json",
+   "holes": 5,
+   "confirmed": 4,
+   "not_water": 1,
+   "community": 0,
+   "density_ppm2": 13.1,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -1.0,
+    -0.5
+   ],
+   "rejected": {
+    "outside_city": 1,
+    "too_large": 1
+   }
+  },
+  {
+   "id": "416_3675",
+   "bbox": [
+    -111.90143,
+    33.210633,
+    -111.890609,
+    33.219729
+   ],
+   "status": "done",
+   "city": "unincorporated",
+   "tile": [
+    416,
+    3675
+   ],
+   "file": "416_3675.json",
+   "holes": 2,
+   "confirmed": 2,
+   "not_water": 0,
+   "community": 0,
+   "density_ppm2": 12.8,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -0.5,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 3
+   }
+  },
+  {
+   "id": "416_3676",
+   "bbox": [
+    -111.901523,
+    33.219652,
+    -111.8907,
+    33.228748
+   ],
+   "status": "done",
+   "city": "unincorporated",
+   "tile": [
+    416,
+    3676
+   ],
+   "file": "416_3676.json",
+   "holes": 5,
+   "confirmed": 3,
+   "not_water": 2,
+   "community": 0,
+   "density_ppm2": 12.6,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -0.5,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 1,
+    "outside_city": 1
+   }
+  },
+  {
+   "id": "416_3677",
+   "bbox": [
+    -111.901616,
+    33.228671,
+    -111.890792,
+    33.237767
+   ],
+   "status": "done",
+   "city": "unincorporated",
+   "tile": [
+    416,
+    3677
+   ],
+   "file": "416_3677.json",
+   "holes": 11,
+   "confirmed": 7,
+   "not_water": 4,
+   "community": 0,
+   "density_ppm2": 12.1,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 1,
+    "outside_city": 6
+   }
+  },
+  {
+   "id": "416_3678",
+   "bbox": [
+    -111.901708,
+    33.237689,
+    -111.890883,
+    33.246786
+   ],
+   "status": "done",
+   "city": "unincorporated",
+   "tile": [
+    416,
+    3678
+   ],
+   "file": "416_3678.json",
+   "holes": 0,
+   "confirmed": 0,
+   "not_water": 0,
+   "community": 0,
+   "density_ppm2": 12.1,
+   "naip_year": null,
+   "naip_shift_m": null,
+   "rejected": {
+    "under_roof": 2
+   }
+  },
+  {
+   "id": "416_3679",
+   "bbox": [
+    -111.901801,
+    33.246708,
+    -111.890975,
+    33.255805
+   ],
+   "status": "done",
+   "city": "unincorporated",
+   "tile": [
+    416,
+    3679
+   ],
+   "file": "416_3679.json",
+   "holes": 2,
+   "confirmed": 2,
+   "not_water": 0,
+   "community": 0,
+   "density_ppm2": 11.9,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -4.0,
+    -4.0
+   ],
+   "rejected": {
+    "too_large": 1
+   }
+  },
+  {
+   "id": "416_3680",
+   "bbox": [
+    -111.901893,
+    33.255727,
+    -111.891066,
+    33.264824
+   ],
+   "status": "done",
+   "city": "unincorporated",
+   "tile": [
+    416,
+    3680
+   ],
+   "file": "416_3680.json",
+   "holes": 2,
+   "confirmed": 2,
+   "not_water": 0,
+   "community": 0,
+   "density_ppm2": 12.1,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -4.0,
+    -4.0
+   ],
+   "rejected": {}
+  },
+  {
+   "id": "416_3681",
+   "bbox": [
+    -111.901986,
+    33.264746,
+    -111.891158,
+    33.273842
+   ],
+   "status": "done",
+   "city": "unincorporated",
+   "tile": [
+    416,
+    3681
+   ],
+   "file": "416_3681.json",
+   "holes": 0,
+   "confirmed": 0,
+   "not_water": 0,
+   "community": 0,
+   "density_ppm2": 11.8,
+   "naip_year": null,
+   "naip_shift_m": null,
+   "rejected": {}
+  },
+  {
+   "id": "416_3682",
+   "bbox": [
+    -111.902079,
+    33.273765,
+    -111.891249,
+    33.282861
+   ],
+   "status": "done",
+   "city": "unincorporated",
+   "tile": [
+    416,
+    3682
+   ],
+   "file": "416_3682.json",
+   "holes": 1,
+   "confirmed": 1,
+   "not_water": 0,
+   "community": 0,
+   "density_ppm2": 12.2,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -0.5,
+    0.5
+   ],
+   "rejected": {
+    "under_roof": 2
+   }
+  },
+  {
+   "id": "416_3683",
+   "bbox": [
+    -111.902172,
+    33.282784,
+    -111.891341,
+    33.29188
+   ],
+   "status": "done",
+   "city": "unincorporated",
+   "tile": [
+    416,
+    3683
+   ],
+   "file": "416_3683.json",
+   "holes": 1,
+   "confirmed": 1,
+   "not_water": 0,
+   "community": 0,
+   "density_ppm2": 12.0,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -0.5,
+    -0.5
+   ],
+   "rejected": {}
+  },
+  {
+   "id": "416_3684",
+   "bbox": [
+    -111.902265,
+    33.291803,
+    -111.891433,
+    33.300899
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    416,
+    3684
+   ],
+   "file": "416_3684.json",
+   "holes": 4,
+   "confirmed": 4,
+   "not_water": 0,
+   "community": 1,
+   "density_ppm2": 12.3,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.5,
+    0.0
+   ],
+   "rejected": {}
+  },
+  {
+   "id": "416_3685",
+   "bbox": [
+    -111.902357,
+    33.300822,
+    -111.891524,
+    33.309918
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    416,
+    3685
+   ],
+   "file": "416_3685.json",
+   "holes": 45,
+   "confirmed": 41,
+   "not_water": 4,
+   "community": 0,
+   "density_ppm2": 12.1,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    1.0,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 1
+   }
+  },
+  {
+   "id": "416_3686",
+   "bbox": [
+    -111.90245,
+    33.30984,
+    -111.891616,
+    33.318937
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    416,
+    3686
+   ],
+   "file": "416_3686.json",
+   "holes": 226,
+   "confirmed": 199,
+   "not_water": 27,
+   "community": 2,
+   "density_ppm2": 14.8,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    1.0,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 1
+   }
+  },
+  {
    "id": "416_3687",
    "bbox": [
     -111.902543,
@@ -67377,6 +68993,35 @@
    }
   },
   {
+   "id": "416_3742",
+   "bbox": [
+    -111.907721,
+    33.814873,
+    -111.896822,
+    33.82397
+   ],
+   "status": "done",
+   "city": "Carefree",
+   "tile": [
+    416,
+    3742
+   ],
+   "file": "416_3742.json",
+   "holes": 12,
+   "confirmed": 10,
+   "not_water": 2,
+   "community": 0,
+   "density_ppm2": 15.4,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.5,
+    -0.5
+   ],
+   "rejected": {
+    "too_large": 1
+   }
+  },
+  {
    "id": "416_3743",
    "bbox": [
     -111.907816,
@@ -67432,6 +69077,390 @@
    ],
    "rejected": {
     "outside_city": 11
+   }
+  },
+  {
+   "id": "417_3674",
+   "bbox": [
+    -111.890609,
+    33.201691,
+    -111.87979,
+    33.210786
+   ],
+   "status": "done",
+   "city": "Sun Lakes",
+   "tile": [
+    417,
+    3674
+   ],
+   "file": "417_3674.json",
+   "holes": 7,
+   "confirmed": 6,
+   "not_water": 1,
+   "community": 0,
+   "density_ppm2": 13.2,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 5
+   }
+  },
+  {
+   "id": "417_3675",
+   "bbox": [
+    -111.8907,
+    33.21071,
+    -111.87988,
+    33.219805
+   ],
+   "status": "done",
+   "city": "Sun Lakes",
+   "tile": [
+    417,
+    3675
+   ],
+   "file": "417_3675.json",
+   "holes": 32,
+   "confirmed": 26,
+   "not_water": 6,
+   "community": 2,
+   "density_ppm2": 13.0,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 5,
+    "not_surrounded": 1
+   }
+  },
+  {
+   "id": "417_3676",
+   "bbox": [
+    -111.890792,
+    33.219729,
+    -111.87997,
+    33.228824
+   ],
+   "status": "done",
+   "city": "Sun Lakes",
+   "tile": [
+    417,
+    3676
+   ],
+   "file": "417_3676.json",
+   "holes": 158,
+   "confirmed": 95,
+   "not_water": 63,
+   "community": 0,
+   "density_ppm2": 14.4,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 6
+   }
+  },
+  {
+   "id": "417_3677",
+   "bbox": [
+    -111.890883,
+    33.228748,
+    -111.88006,
+    33.237843
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    417,
+    3677
+   ],
+   "file": "417_3677.json",
+   "holes": 55,
+   "confirmed": 49,
+   "not_water": 6,
+   "community": 0,
+   "density_ppm2": 12.7,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 3,
+    "not_surrounded": 1,
+    "elevated_surface": 1
+   }
+  },
+  {
+   "id": "417_3678",
+   "bbox": [
+    -111.890975,
+    33.237767,
+    -111.880151,
+    33.246862
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    417,
+    3678
+   ],
+   "file": "417_3678.json",
+   "holes": 19,
+   "confirmed": 12,
+   "not_water": 7,
+   "community": 0,
+   "density_ppm2": 12.3,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "elevated_surface": 2,
+    "under_roof": 1
+   }
+  },
+  {
+   "id": "417_3679",
+   "bbox": [
+    -111.891066,
+    33.246786,
+    -111.880241,
+    33.255881
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    417,
+    3679
+   ],
+   "file": "417_3679.json",
+   "holes": 141,
+   "confirmed": 103,
+   "not_water": 38,
+   "community": 3,
+   "density_ppm2": 12.0,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 6,
+    "not_compact": 1
+   }
+  },
+  {
+   "id": "417_3680",
+   "bbox": [
+    -111.891158,
+    33.255805,
+    -111.880332,
+    33.2649
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    417,
+    3680
+   ],
+   "file": "417_3680.json",
+   "holes": 37,
+   "confirmed": 13,
+   "not_water": 24,
+   "community": 4,
+   "density_ppm2": 11.9,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 5,
+    "not_surrounded": 2,
+    "not_compact": 4
+   }
+  },
+  {
+   "id": "417_3681",
+   "bbox": [
+    -111.891249,
+    33.264824,
+    -111.880422,
+    33.273919
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    417,
+    3681
+   ],
+   "file": "417_3681.json",
+   "holes": 16,
+   "confirmed": 0,
+   "not_water": 16,
+   "community": 8,
+   "density_ppm2": 12.0,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -4.0,
+    -4.0
+   ],
+   "rejected": {
+    "too_large": 4,
+    "not_surrounded": 1,
+    "not_compact": 1
+   }
+  },
+  {
+   "id": "417_3682",
+   "bbox": [
+    -111.891341,
+    33.273842,
+    -111.880513,
+    33.282938
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    417,
+    3682
+   ],
+   "file": "417_3682.json",
+   "holes": 144,
+   "confirmed": 129,
+   "not_water": 15,
+   "community": 1,
+   "density_ppm2": 12.8,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 1,
+    "too_large": 1
+   }
+  },
+  {
+   "id": "417_3683",
+   "bbox": [
+    -111.891433,
+    33.282861,
+    -111.880603,
+    33.291957
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    417,
+    3683
+   ],
+   "file": "417_3683.json",
+   "holes": 52,
+   "confirmed": 47,
+   "not_water": 5,
+   "community": 1,
+   "density_ppm2": 12.5,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {}
+  },
+  {
+   "id": "417_3684",
+   "bbox": [
+    -111.891524,
+    33.29188,
+    -111.880694,
+    33.300976
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    417,
+    3684
+   ],
+   "file": "417_3684.json",
+   "holes": 6,
+   "confirmed": 6,
+   "not_water": 0,
+   "community": 2,
+   "density_ppm2": 12.5,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 1
+   }
+  },
+  {
+   "id": "417_3685",
+   "bbox": [
+    -111.891616,
+    33.300899,
+    -111.880784,
+    33.309995
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    417,
+    3685
+   ],
+   "file": "417_3685.json",
+   "holes": 120,
+   "confirmed": 110,
+   "not_water": 10,
+   "community": 1,
+   "density_ppm2": 12.5,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {}
+  },
+  {
+   "id": "417_3686",
+   "bbox": [
+    -111.891708,
+    33.309918,
+    -111.880875,
+    33.319013
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    417,
+    3686
+   ],
+   "file": "417_3686.json",
+   "holes": 278,
+   "confirmed": 238,
+   "not_water": 40,
+   "community": 0,
+   "density_ppm2": 16.1,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 2,
+    "too_large": 3
    }
   },
   {
@@ -67910,6 +69939,35 @@
    }
   },
   {
+   "id": "417_3703",
+   "bbox": [
+    -111.893275,
+    33.463236,
+    -111.882423,
+    33.472332
+   ],
+   "status": "done",
+   "city": "unincorporated",
+   "tile": [
+    417,
+    3703
+   ],
+   "file": "417_3703.json",
+   "holes": 33,
+   "confirmed": 30,
+   "not_water": 3,
+   "community": 0,
+   "density_ppm2": 12.0,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    1.0,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 1
+   }
+  },
+  {
    "id": "417_3704",
    "bbox": [
     -111.893368,
@@ -68083,6 +70141,36 @@
     0.0
    ],
    "rejected": {}
+  },
+  {
+   "id": "417_3710",
+   "bbox": [
+    -111.893924,
+    33.526366,
+    -111.883063,
+    33.535462
+   ],
+   "status": "done",
+   "city": "unincorporated",
+   "tile": [
+    417,
+    3710
+   ],
+   "file": "417_3710.json",
+   "holes": 92,
+   "confirmed": 68,
+   "not_water": 24,
+   "community": 0,
+   "density_ppm2": 12.3,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    1.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 3,
+    "not_compact": 1
+   }
   },
   {
    "id": "417_3711",
@@ -68934,6 +71022,33 @@
    }
   },
   {
+   "id": "417_3741",
+   "bbox": [
+    -111.896822,
+    33.805933,
+    -111.885925,
+    33.81503
+   ],
+   "status": "done",
+   "city": "Scottsdale",
+   "tile": [
+    417,
+    3741
+   ],
+   "file": "417_3741.json",
+   "holes": 69,
+   "confirmed": 67,
+   "not_water": 2,
+   "community": 0,
+   "density_ppm2": 17.2,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    -0.5
+   ],
+   "rejected": {}
+  },
+  {
    "id": "417_3742",
    "bbox": [
     -111.896916,
@@ -68961,6 +71076,447 @@
    "rejected": {
     "under_roof": 1,
     "not_compact": 3
+   }
+  },
+  {
+   "id": "417_3743",
+   "bbox": [
+    -111.89701,
+    33.82397,
+    -111.886111,
+    33.833066
+   ],
+   "status": "done",
+   "city": "Carefree",
+   "tile": [
+    417,
+    3743
+   ],
+   "file": "417_3743.json",
+   "holes": 52,
+   "confirmed": 49,
+   "not_water": 3,
+   "community": 1,
+   "density_ppm2": 18.0,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    -0.5
+   ],
+   "rejected": {
+    "under_roof": 1,
+    "not_compact": 1
+   }
+  },
+  {
+   "id": "417_3744",
+   "bbox": [
+    -111.897104,
+    33.832988,
+    -111.886204,
+    33.842084
+   ],
+   "status": "done",
+   "city": "Carefree",
+   "tile": [
+    417,
+    3744
+   ],
+   "file": "417_3744.json",
+   "holes": 15,
+   "confirmed": 14,
+   "not_water": 1,
+   "community": 0,
+   "density_ppm2": 18.8,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.5,
+    -0.5
+   ],
+   "rejected": {
+    "outside_city": 5,
+    "elevated_surface": 1
+   }
+  },
+  {
+   "id": "418_3674",
+   "bbox": [
+    -111.87988,
+    33.201767,
+    -111.869061,
+    33.210862
+   ],
+   "status": "done",
+   "city": "Sun Lakes",
+   "tile": [
+    418,
+    3674
+   ],
+   "file": "418_3674.json",
+   "holes": 33,
+   "confirmed": 27,
+   "not_water": 6,
+   "community": 0,
+   "density_ppm2": 13.4,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 3
+   }
+  },
+  {
+   "id": "418_3675",
+   "bbox": [
+    -111.87997,
+    33.210786,
+    -111.869151,
+    33.219881
+   ],
+   "status": "done",
+   "city": "Sun Lakes",
+   "tile": [
+    418,
+    3675
+   ],
+   "file": "418_3675.json",
+   "holes": 37,
+   "confirmed": 25,
+   "not_water": 12,
+   "community": 0,
+   "density_ppm2": 13.6,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 3
+   }
+  },
+  {
+   "id": "418_3676",
+   "bbox": [
+    -111.88006,
+    33.219805,
+    -111.86924,
+    33.2289
+   ],
+   "status": "done",
+   "city": "Sun Lakes",
+   "tile": [
+    418,
+    3676
+   ],
+   "file": "418_3676.json",
+   "holes": 73,
+   "confirmed": 53,
+   "not_water": 20,
+   "community": 1,
+   "density_ppm2": 13.0,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 6,
+    "not_surrounded": 1
+   }
+  },
+  {
+   "id": "418_3677",
+   "bbox": [
+    -111.880151,
+    33.228824,
+    -111.869329,
+    33.237919
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    418,
+    3677
+   ],
+   "file": "418_3677.json",
+   "holes": 195,
+   "confirmed": 164,
+   "not_water": 31,
+   "community": 1,
+   "density_ppm2": 13.8,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 4,
+    "not_compact": 4
+   }
+  },
+  {
+   "id": "418_3678",
+   "bbox": [
+    -111.880241,
+    33.237843,
+    -111.869418,
+    33.246938
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    418,
+    3678
+   ],
+   "file": "418_3678.json",
+   "holes": 254,
+   "confirmed": 216,
+   "not_water": 38,
+   "community": 1,
+   "density_ppm2": 13.3,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 3,
+    "not_compact": 2
+   }
+  },
+  {
+   "id": "418_3679",
+   "bbox": [
+    -111.880332,
+    33.246862,
+    -111.869508,
+    33.255957
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    418,
+    3679
+   ],
+   "file": "418_3679.json",
+   "holes": 276,
+   "confirmed": 230,
+   "not_water": 46,
+   "community": 2,
+   "density_ppm2": 12.5,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 15,
+    "not_compact": 6
+   }
+  },
+  {
+   "id": "418_3680",
+   "bbox": [
+    -111.880422,
+    33.255881,
+    -111.869597,
+    33.264976
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    418,
+    3680
+   ],
+   "file": "418_3680.json",
+   "holes": 405,
+   "confirmed": 359,
+   "not_water": 46,
+   "community": 0,
+   "density_ppm2": 13.9,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 4,
+    "not_compact": 1
+   }
+  },
+  {
+   "id": "418_3681",
+   "bbox": [
+    -111.880513,
+    33.2649,
+    -111.869686,
+    33.273995
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    418,
+    3681
+   ],
+   "file": "418_3681.json",
+   "holes": 325,
+   "confirmed": 311,
+   "not_water": 14,
+   "community": 0,
+   "density_ppm2": 14.4,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {}
+  },
+  {
+   "id": "418_3682",
+   "bbox": [
+    -111.880603,
+    33.273919,
+    -111.869776,
+    33.283013
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    418,
+    3682
+   ],
+   "file": "418_3682.json",
+   "holes": 261,
+   "confirmed": 233,
+   "not_water": 28,
+   "community": 1,
+   "density_ppm2": 15.4,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 2
+   }
+  },
+  {
+   "id": "418_3683",
+   "bbox": [
+    -111.880694,
+    33.282938,
+    -111.869865,
+    33.292032
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    418,
+    3683
+   ],
+   "file": "418_3683.json",
+   "holes": 218,
+   "confirmed": 196,
+   "not_water": 22,
+   "community": 1,
+   "density_ppm2": 13.6,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 3,
+    "not_compact": 2
+   }
+  },
+  {
+   "id": "418_3684",
+   "bbox": [
+    -111.880784,
+    33.291957,
+    -111.869955,
+    33.301051
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    418,
+    3684
+   ],
+   "file": "418_3684.json",
+   "holes": 52,
+   "confirmed": 44,
+   "not_water": 8,
+   "community": 2,
+   "density_ppm2": 13.2,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {}
+  },
+  {
+   "id": "418_3685",
+   "bbox": [
+    -111.880875,
+    33.300976,
+    -111.870044,
+    33.31007
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    418,
+    3685
+   ],
+   "file": "418_3685.json",
+   "holes": 73,
+   "confirmed": 65,
+   "not_water": 8,
+   "community": 0,
+   "density_ppm2": 13.4,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 1
+   }
+  },
+  {
+   "id": "418_3686",
+   "bbox": [
+    -111.880966,
+    33.309995,
+    -111.870134,
+    33.319089
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    418,
+    3686
+   ],
+   "file": "418_3686.json",
+   "holes": 305,
+   "confirmed": 274,
+   "not_water": 31,
+   "community": 0,
+   "density_ppm2": 15.4,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 3,
+    "too_large": 1,
+    "under_roof": 1
    }
   },
   {
@@ -69340,6 +71896,121 @@
    "rejected": {
     "too_large": 2,
     "not_compact": 1
+   }
+  },
+  {
+   "id": "418_3711",
+   "bbox": [
+    -111.883247,
+    33.535462,
+    -111.872386,
+    33.544557
+   ],
+   "status": "done",
+   "city": "unincorporated",
+   "tile": [
+    418,
+    3711
+   ],
+   "file": "418_3711.json",
+   "holes": 1,
+   "confirmed": 1,
+   "not_water": 0,
+   "community": 0,
+   "density_ppm2": 12.3,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {}
+  },
+  {
+   "id": "418_3712",
+   "bbox": [
+    -111.883339,
+    33.54448,
+    -111.872477,
+    33.553575
+   ],
+   "status": "done",
+   "city": "unincorporated",
+   "tile": [
+    418,
+    3712
+   ],
+   "file": "418_3712.json",
+   "holes": 12,
+   "confirmed": 0,
+   "not_water": 12,
+   "community": 1,
+   "density_ppm2": 12.5,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -4.0,
+    -4.0
+   ],
+   "rejected": {
+    "not_compact": 6,
+    "elevated_surface": 1
+   }
+  },
+  {
+   "id": "418_3713",
+   "bbox": [
+    -111.88343,
+    33.553499,
+    -111.872567,
+    33.562594
+   ],
+   "status": "done",
+   "city": "unincorporated",
+   "tile": [
+    418,
+    3713
+   ],
+   "file": "418_3713.json",
+   "holes": 1,
+   "confirmed": 1,
+   "not_water": 0,
+   "community": 0,
+   "density_ppm2": 12.2,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -4.0,
+    -4.0
+   ],
+   "rejected": {
+    "outside_city": 3
+   }
+  },
+  {
+   "id": "418_3714",
+   "bbox": [
+    -111.883522,
+    33.562517,
+    -111.872658,
+    33.571612
+   ],
+   "status": "done",
+   "city": "unincorporated",
+   "tile": [
+    418,
+    3714
+   ],
+   "file": "418_3714.json",
+   "holes": 14,
+   "confirmed": 14,
+   "not_water": 0,
+   "community": 0,
+   "density_ppm2": 12.9,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "edge_of_coverage": 1
    }
   },
   {
@@ -70000,6 +72671,35 @@
    }
   },
   {
+   "id": "418_3742",
+   "bbox": [
+    -111.886111,
+    33.81503,
+    -111.875214,
+    33.824125
+   ],
+   "status": "done",
+   "city": "Carefree",
+   "tile": [
+    418,
+    3742
+   ],
+   "file": "418_3742.json",
+   "holes": 95,
+   "confirmed": 86,
+   "not_water": 9,
+   "community": 0,
+   "density_ppm2": 19.7,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.5,
+    -0.5
+   ],
+   "rejected": {
+    "too_large": 1
+   }
+  },
+  {
    "id": "418_3743",
    "bbox": [
     -111.886204,
@@ -70062,6 +72762,306 @@
    }
   },
   {
+   "id": "419_3674",
+   "bbox": [
+    -111.869151,
+    33.201843,
+    -111.858333,
+    33.210936
+   ],
+   "status": "done",
+   "city": "Sun Lakes",
+   "tile": [
+    419,
+    3674
+   ],
+   "file": "419_3674.json",
+   "holes": 54,
+   "confirmed": 45,
+   "not_water": 9,
+   "community": 0,
+   "density_ppm2": 13.8,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 1,
+    "too_large": 4
+   }
+  },
+  {
+   "id": "419_3675",
+   "bbox": [
+    -111.86924,
+    33.210862,
+    -111.858421,
+    33.219955
+   ],
+   "status": "done",
+   "city": "Sun Lakes",
+   "tile": [
+    419,
+    3675
+   ],
+   "file": "419_3675.json",
+   "holes": 55,
+   "confirmed": 45,
+   "not_water": 10,
+   "community": 2,
+   "density_ppm2": 12.8,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 6,
+    "not_surrounded": 1
+   }
+  },
+  {
+   "id": "419_3676",
+   "bbox": [
+    -111.869329,
+    33.219881,
+    -111.858509,
+    33.228974
+   ],
+   "status": "done",
+   "city": "Sun Lakes",
+   "tile": [
+    419,
+    3676
+   ],
+   "file": "419_3676.json",
+   "holes": 146,
+   "confirmed": 132,
+   "not_water": 14,
+   "community": 0,
+   "density_ppm2": 13.4,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 6
+   }
+  },
+  {
+   "id": "419_3677",
+   "bbox": [
+    -111.869418,
+    33.2289,
+    -111.858598,
+    33.237993
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    419,
+    3677
+   ],
+   "file": "419_3677.json",
+   "holes": 196,
+   "confirmed": 173,
+   "not_water": 23,
+   "community": 1,
+   "density_ppm2": 13.4,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 5,
+    "not_surrounded": 2,
+    "not_compact": 1
+   }
+  },
+  {
+   "id": "419_3678",
+   "bbox": [
+    -111.869508,
+    33.237919,
+    -111.858686,
+    33.247012
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    419,
+    3678
+   ],
+   "file": "419_3678.json",
+   "holes": 200,
+   "confirmed": 173,
+   "not_water": 27,
+   "community": 6,
+   "density_ppm2": 12.7,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 7,
+    "not_compact": 2,
+    "not_surrounded": 1
+   }
+  },
+  {
+   "id": "419_3679",
+   "bbox": [
+    -111.869597,
+    33.246938,
+    -111.858774,
+    33.256031
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    419,
+    3679
+   ],
+   "file": "419_3679.json",
+   "holes": 321,
+   "confirmed": 295,
+   "not_water": 26,
+   "community": 0,
+   "density_ppm2": 12.7,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 7,
+    "not_surrounded": 1,
+    "not_compact": 1
+   }
+  },
+  {
+   "id": "419_3680",
+   "bbox": [
+    -111.869686,
+    33.255957,
+    -111.858862,
+    33.26505
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    419,
+    3680
+   ],
+   "file": "419_3680.json",
+   "holes": 212,
+   "confirmed": 185,
+   "not_water": 27,
+   "community": 2,
+   "density_ppm2": 12.4,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 7
+   }
+  },
+  {
+   "id": "419_3681",
+   "bbox": [
+    -111.869776,
+    33.264976,
+    -111.85895,
+    33.274069
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    419,
+    3681
+   ],
+   "file": "419_3681.json",
+   "holes": 385,
+   "confirmed": 371,
+   "not_water": 14,
+   "community": 0,
+   "density_ppm2": 15.0,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 2
+   }
+  },
+  {
+   "id": "419_3682",
+   "bbox": [
+    -111.869865,
+    33.273995,
+    -111.859039,
+    33.283088
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    419,
+    3682
+   ],
+   "file": "419_3682.json",
+   "holes": 261,
+   "confirmed": 231,
+   "not_water": 30,
+   "community": 0,
+   "density_ppm2": 15.2,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 1
+   }
+  },
+  {
+   "id": "419_3683",
+   "bbox": [
+    -111.869955,
+    33.283013,
+    -111.859127,
+    33.292107
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    419,
+    3683
+   ],
+   "file": "419_3683.json",
+   "holes": 312,
+   "confirmed": 267,
+   "not_water": 45,
+   "community": 1,
+   "density_ppm2": 14.1,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 3,
+    "elevated_surface": 1,
+    "not_compact": 2
+   }
+  },
+  {
    "id": "419_3684",
    "bbox": [
     -111.870044,
@@ -70088,6 +73088,65 @@
    ],
    "rejected": {
     "not_surrounded": 1,
+    "not_compact": 1
+   }
+  },
+  {
+   "id": "419_3685",
+   "bbox": [
+    -111.870134,
+    33.301051,
+    -111.859304,
+    33.310145
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    419,
+    3685
+   ],
+   "file": "419_3685.json",
+   "holes": 74,
+   "confirmed": 65,
+   "not_water": 9,
+   "community": 5,
+   "density_ppm2": 13.4,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 1,
+    "not_surrounded": 12
+   }
+  },
+  {
+   "id": "419_3686",
+   "bbox": [
+    -111.870223,
+    33.31007,
+    -111.859392,
+    33.319164
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    419,
+    3686
+   ],
+   "file": "419_3686.json",
+   "holes": 306,
+   "confirmed": 276,
+   "not_water": 30,
+   "community": 0,
+   "density_ppm2": 14.0,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
     "not_compact": 1
    }
   },
@@ -72967,6 +76026,186 @@
    }
   },
   {
+   "id": "421_3674",
+   "bbox": [
+    -111.847692,
+    33.201991,
+    -111.836877,
+    33.211082
+   ],
+   "status": "done",
+   "city": "Sun Lakes",
+   "tile": [
+    421,
+    3674
+   ],
+   "file": "421_3674.json",
+   "holes": 107,
+   "confirmed": 100,
+   "not_water": 7,
+   "community": 0,
+   "density_ppm2": 13.7,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.5,
+    0.0
+   ],
+   "rejected": {
+    "outside_city": 1,
+    "not_compact": 1,
+    "too_large": 1
+   }
+  },
+  {
+   "id": "421_3675",
+   "bbox": [
+    -111.847779,
+    33.21101,
+    -111.836963,
+    33.220101
+   ],
+   "status": "done",
+   "city": "Sun Lakes",
+   "tile": [
+    421,
+    3675
+   ],
+   "file": "421_3675.json",
+   "holes": 36,
+   "confirmed": 33,
+   "not_water": 3,
+   "community": 1,
+   "density_ppm2": 12.4,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.5,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 2,
+    "too_large": 1
+   }
+  },
+  {
+   "id": "421_3676",
+   "bbox": [
+    -111.847866,
+    33.220029,
+    -111.837049,
+    33.229121
+   ],
+   "status": "done",
+   "city": "unincorporated",
+   "tile": [
+    421,
+    3676
+   ],
+   "file": "421_3676.json",
+   "holes": 111,
+   "confirmed": 107,
+   "not_water": 4,
+   "community": 3,
+   "density_ppm2": 12.5,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.5,
+    0.0
+   ],
+   "rejected": {}
+  },
+  {
+   "id": "421_3677",
+   "bbox": [
+    -111.847953,
+    33.229048,
+    -111.837135,
+    33.23814
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    421,
+    3677
+   ],
+   "file": "421_3677.json",
+   "holes": 112,
+   "confirmed": 102,
+   "not_water": 10,
+   "community": 0,
+   "density_ppm2": 13.4,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.5,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 1,
+    "too_large": 1
+   }
+  },
+  {
+   "id": "421_3678",
+   "bbox": [
+    -111.84804,
+    33.238067,
+    -111.837221,
+    33.247159
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    421,
+    3678
+   ],
+   "file": "421_3678.json",
+   "holes": 172,
+   "confirmed": 146,
+   "not_water": 26,
+   "community": 3,
+   "density_ppm2": 14.1,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.5,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 3,
+    "not_surrounded": 1,
+    "under_roof": 1,
+    "not_compact": 1
+   }
+  },
+  {
+   "id": "421_3679",
+   "bbox": [
+    -111.848127,
+    33.247086,
+    -111.837307,
+    33.256178
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    421,
+    3679
+   ],
+   "file": "421_3679.json",
+   "holes": 106,
+   "confirmed": 103,
+   "not_water": 3,
+   "community": 1,
+   "density_ppm2": 12.6,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.5,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 1,
+    "not_surrounded": 7
+   }
+  },
+  {
    "id": "421_3680",
    "bbox": [
     -111.848215,
@@ -75803,6 +79042,184 @@
    }
   },
   {
+   "id": "423_3674",
+   "bbox": [
+    -111.826234,
+    33.202135,
+    -111.815421,
+    33.211225
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    423,
+    3674
+   ],
+   "file": "423_3674.json",
+   "holes": 66,
+   "confirmed": 60,
+   "not_water": 6,
+   "community": 1,
+   "density_ppm2": 12.2,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 1
+   }
+  },
+  {
+   "id": "423_3675",
+   "bbox": [
+    -111.826318,
+    33.211154,
+    -111.815504,
+    33.220244
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    423,
+    3675
+   ],
+   "file": "423_3675.json",
+   "holes": 42,
+   "confirmed": 27,
+   "not_water": 15,
+   "community": 1,
+   "density_ppm2": 12.6,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.5,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 2
+   }
+  },
+  {
+   "id": "423_3676",
+   "bbox": [
+    -111.826403,
+    33.220173,
+    -111.815588,
+    33.229263
+   ],
+   "status": "done",
+   "city": "unincorporated",
+   "tile": [
+    423,
+    3676
+   ],
+   "file": "423_3676.json",
+   "holes": 150,
+   "confirmed": 142,
+   "not_water": 8,
+   "community": 0,
+   "density_ppm2": 13.0,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.5,
+    0.0
+   ],
+   "rejected": {
+    "elevated_surface": 1
+   }
+  },
+  {
+   "id": "423_3677",
+   "bbox": [
+    -111.826488,
+    33.229192,
+    -111.815672,
+    33.238282
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    423,
+    3677
+   ],
+   "file": "423_3677.json",
+   "holes": 296,
+   "confirmed": 267,
+   "not_water": 29,
+   "community": 0,
+   "density_ppm2": 14.7,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.5,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 3,
+    "not_surrounded": 2
+   }
+  },
+  {
+   "id": "423_3678",
+   "bbox": [
+    -111.826573,
+    33.238211,
+    -111.815755,
+    33.247301
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    423,
+    3678
+   ],
+   "file": "423_3678.json",
+   "holes": 366,
+   "confirmed": 340,
+   "not_water": 26,
+   "community": 0,
+   "density_ppm2": 14.6,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 1,
+    "not_compact": 1
+   }
+  },
+  {
+   "id": "423_3679",
+   "bbox": [
+    -111.826658,
+    33.24723,
+    -111.815839,
+    33.25632
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    423,
+    3679
+   ],
+   "file": "423_3679.json",
+   "holes": 186,
+   "confirmed": 148,
+   "not_water": 38,
+   "community": 0,
+   "density_ppm2": 13.0,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -0.5,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 1,
+    "not_surrounded": 1,
+    "too_large": 1
+   }
+  },
+  {
    "id": "423_3680",
    "bbox": [
     -111.826743,
@@ -76866,6 +80283,33 @@
    "rejected": {}
   },
   {
+   "id": "424_3674",
+   "bbox": [
+    -111.815504,
+    33.202206,
+    -111.804692,
+    33.211295
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    424,
+    3674
+   ],
+   "file": "424_3674.json",
+   "holes": 61,
+   "confirmed": 59,
+   "not_water": 2,
+   "community": 0,
+   "density_ppm2": 13.2,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -0.5,
+    0.0
+   ],
+   "rejected": {}
+  },
+  {
    "id": "424_3675",
    "bbox": [
     -111.815588,
@@ -76893,6 +80337,297 @@
    "rejected": {
     "not_compact": 2,
     "too_large": 3
+   }
+  },
+  {
+   "id": "424_3676",
+   "bbox": [
+    -111.815672,
+    33.220244,
+    -111.804857,
+    33.229333
+   ],
+   "status": "done",
+   "city": "unincorporated",
+   "tile": [
+    424,
+    3676
+   ],
+   "file": "424_3676.json",
+   "holes": 140,
+   "confirmed": 132,
+   "not_water": 8,
+   "community": 1,
+   "density_ppm2": 13.8,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -0.5,
+    0.0
+   ],
+   "rejected": {
+    "under_roof": 2
+   }
+  },
+  {
+   "id": "424_3677",
+   "bbox": [
+    -111.815755,
+    33.229263,
+    -111.80494,
+    33.238352
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    424,
+    3677
+   ],
+   "file": "424_3677.json",
+   "holes": 159,
+   "confirmed": 137,
+   "not_water": 22,
+   "community": 0,
+   "density_ppm2": 13.0,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -0.5,
+    0.0
+   ],
+   "rejected": {}
+  },
+  {
+   "id": "424_3678",
+   "bbox": [
+    -111.815839,
+    33.238282,
+    -111.805023,
+    33.247371
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    424,
+    3678
+   ],
+   "file": "424_3678.json",
+   "holes": 371,
+   "confirmed": 342,
+   "not_water": 29,
+   "community": 0,
+   "density_ppm2": 15.4,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -0.5,
+    0.0
+   ],
+   "rejected": {}
+  },
+  {
+   "id": "424_3679",
+   "bbox": [
+    -111.815923,
+    33.247301,
+    -111.805105,
+    33.25639
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    424,
+    3679
+   ],
+   "file": "424_3679.json",
+   "holes": 355,
+   "confirmed": 324,
+   "not_water": 31,
+   "community": 0,
+   "density_ppm2": 15.1,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -0.5,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 1
+   }
+  },
+  {
+   "id": "424_3680",
+   "bbox": [
+    -111.816007,
+    33.25632,
+    -111.805188,
+    33.265409
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    424,
+    3680
+   ],
+   "file": "424_3680.json",
+   "holes": 78,
+   "confirmed": 67,
+   "not_water": 11,
+   "community": 0,
+   "density_ppm2": 12.3,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -0.5,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 3
+   }
+  },
+  {
+   "id": "424_3681",
+   "bbox": [
+    -111.816091,
+    33.265339,
+    -111.805271,
+    33.274429
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    424,
+    3681
+   ],
+   "file": "424_3681.json",
+   "holes": 1,
+   "confirmed": 0,
+   "not_water": 1,
+   "community": 0,
+   "density_ppm2": 11.6,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -4.0,
+    -4.0
+   ],
+   "rejected": {
+    "not_compact": 1
+   }
+  },
+  {
+   "id": "424_3682",
+   "bbox": [
+    -111.816175,
+    33.274359,
+    -111.805354,
+    33.283448
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    424,
+    3682
+   ],
+   "file": "424_3682.json",
+   "holes": 2,
+   "confirmed": 0,
+   "not_water": 2,
+   "community": 0,
+   "density_ppm2": 12.0,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -4.0,
+    -4.0
+   ],
+   "rejected": {
+    "too_large": 2,
+    "not_compact": 4
+   }
+  },
+  {
+   "id": "424_3683",
+   "bbox": [
+    -111.816259,
+    33.283378,
+    -111.805436,
+    33.292467
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    424,
+    3683
+   ],
+   "file": "424_3683.json",
+   "holes": 229,
+   "confirmed": 210,
+   "not_water": 19,
+   "community": 1,
+   "density_ppm2": 14.2,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 1,
+    "touches_window": 1
+   }
+  },
+  {
+   "id": "424_3684",
+   "bbox": [
+    -111.816343,
+    33.292397,
+    -111.805519,
+    33.301486
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    424,
+    3684
+   ],
+   "file": "424_3684.json",
+   "holes": 179,
+   "confirmed": 144,
+   "not_water": 35,
+   "community": 1,
+   "density_ppm2": 13.9,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -0.5,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 6,
+    "not_compact": 3,
+    "elevated_surface": 4
+   }
+  },
+  {
+   "id": "424_3685",
+   "bbox": [
+    -111.816427,
+    33.301416,
+    -111.805602,
+    33.310505
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    424,
+    3685
+   ],
+   "file": "424_3685.json",
+   "holes": 197,
+   "confirmed": 144,
+   "not_water": 53,
+   "community": 4,
+   "density_ppm2": 14.4,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -0.5,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 5,
+    "not_compact": 4
    }
   },
   {
@@ -77641,6 +81376,349 @@
    "rejected": {}
   },
   {
+   "id": "425_3674",
+   "bbox": [
+    -111.804775,
+    33.202275,
+    -111.793964,
+    33.211364
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    425,
+    3674
+   ],
+   "file": "425_3674.json",
+   "holes": 264,
+   "confirmed": 257,
+   "not_water": 7,
+   "community": 0,
+   "density_ppm2": 12.9,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 1
+   }
+  },
+  {
+   "id": "425_3675",
+   "bbox": [
+    -111.804857,
+    33.211295,
+    -111.794045,
+    33.220383
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    425,
+    3675
+   ],
+   "file": "425_3675.json",
+   "holes": 333,
+   "confirmed": 319,
+   "not_water": 14,
+   "community": 1,
+   "density_ppm2": 15.2,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {}
+  },
+  {
+   "id": "425_3676",
+   "bbox": [
+    -111.80494,
+    33.220314,
+    -111.794127,
+    33.229402
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    425,
+    3676
+   ],
+   "file": "425_3676.json",
+   "holes": 245,
+   "confirmed": 229,
+   "not_water": 16,
+   "community": 0,
+   "density_ppm2": 15.9,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 3,
+    "under_roof": 1,
+    "touches_window": 1
+   }
+  },
+  {
+   "id": "425_3677",
+   "bbox": [
+    -111.805023,
+    33.229333,
+    -111.794208,
+    33.238421
+   ],
+   "status": "done",
+   "city": "unincorporated",
+   "tile": [
+    425,
+    3677
+   ],
+   "file": "425_3677.json",
+   "holes": 204,
+   "confirmed": 198,
+   "not_water": 6,
+   "community": 0,
+   "density_ppm2": 14.0,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "touches_window": 1
+   }
+  },
+  {
+   "id": "425_3678",
+   "bbox": [
+    -111.805105,
+    33.238352,
+    -111.79429,
+    33.24744
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    425,
+    3678
+   ],
+   "file": "425_3678.json",
+   "holes": 331,
+   "confirmed": 285,
+   "not_water": 46,
+   "community": 0,
+   "density_ppm2": 14.8,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 2,
+    "too_large": 2,
+    "low_density_area": 1
+   }
+  },
+  {
+   "id": "425_3679",
+   "bbox": [
+    -111.805188,
+    33.247371,
+    -111.794371,
+    33.256459
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    425,
+    3679
+   ],
+   "file": "425_3679.json",
+   "holes": 314,
+   "confirmed": 306,
+   "not_water": 8,
+   "community": 0,
+   "density_ppm2": 15.6,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 1
+   }
+  },
+  {
+   "id": "425_3680",
+   "bbox": [
+    -111.805271,
+    33.25639,
+    -111.794453,
+    33.265479
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    425,
+    3680
+   ],
+   "file": "425_3680.json",
+   "holes": 274,
+   "confirmed": 254,
+   "not_water": 20,
+   "community": 2,
+   "density_ppm2": 15.4,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 6
+   }
+  },
+  {
+   "id": "425_3681",
+   "bbox": [
+    -111.805354,
+    33.265409,
+    -111.794535,
+    33.274498
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    425,
+    3681
+   ],
+   "file": "425_3681.json",
+   "holes": 0,
+   "confirmed": 0,
+   "not_water": 0,
+   "community": 0,
+   "density_ppm2": 11.9,
+   "naip_year": null,
+   "naip_shift_m": null,
+   "rejected": {}
+  },
+  {
+   "id": "425_3682",
+   "bbox": [
+    -111.805436,
+    33.274429,
+    -111.794616,
+    33.283517
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    425,
+    3682
+   ],
+   "file": "425_3682.json",
+   "holes": 4,
+   "confirmed": 0,
+   "not_water": 4,
+   "community": 0,
+   "density_ppm2": 11.9,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -4.0,
+    -4.0
+   ],
+   "rejected": {
+    "not_compact": 1
+   }
+  },
+  {
+   "id": "425_3683",
+   "bbox": [
+    -111.805519,
+    33.283448,
+    -111.794698,
+    33.292536
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    425,
+    3683
+   ],
+   "file": "425_3683.json",
+   "holes": 178,
+   "confirmed": 168,
+   "not_water": 10,
+   "community": 0,
+   "density_ppm2": 15.4,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 1
+   }
+  },
+  {
+   "id": "425_3684",
+   "bbox": [
+    -111.805602,
+    33.292467,
+    -111.79478,
+    33.301555
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    425,
+    3684
+   ],
+   "file": "425_3684.json",
+   "holes": 280,
+   "confirmed": 266,
+   "not_water": 14,
+   "community": 0,
+   "density_ppm2": 13.9,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {}
+  },
+  {
+   "id": "425_3685",
+   "bbox": [
+    -111.805685,
+    33.301486,
+    -111.794862,
+    33.310574
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    425,
+    3685
+   ],
+   "file": "425_3685.json",
+   "holes": 267,
+   "confirmed": 248,
+   "not_water": 19,
+   "community": 0,
+   "density_ppm2": 14.5,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 1
+   }
+  },
+  {
    "id": "425_3686",
    "bbox": [
     -111.805768,
@@ -78303,6 +82381,359 @@
    "naip_year": 2025,
    "naip_shift_m": [
     -0.5,
+    0.0
+   ],
+   "rejected": {}
+  },
+  {
+   "id": "426_3674",
+   "bbox": [
+    -111.794045,
+    33.202344,
+    -111.783236,
+    33.211432
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    426,
+    3674
+   ],
+   "file": "426_3674.json",
+   "holes": 188,
+   "confirmed": 183,
+   "not_water": 5,
+   "community": 0,
+   "density_ppm2": 12.6,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 1
+   }
+  },
+  {
+   "id": "426_3675",
+   "bbox": [
+    -111.794127,
+    33.211364,
+    -111.783316,
+    33.220451
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    426,
+    3675
+   ],
+   "file": "426_3675.json",
+   "holes": 245,
+   "confirmed": 199,
+   "not_water": 46,
+   "community": 0,
+   "density_ppm2": 13.2,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 4,
+    "not_surrounded": 1,
+    "not_compact": 1,
+    "touches_window": 1
+   }
+  },
+  {
+   "id": "426_3676",
+   "bbox": [
+    -111.794208,
+    33.220383,
+    -111.783396,
+    33.22947
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    426,
+    3676
+   ],
+   "file": "426_3676.json",
+   "holes": 309,
+   "confirmed": 249,
+   "not_water": 60,
+   "community": 1,
+   "density_ppm2": 14.1,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "touches_window": 1,
+    "too_large": 1,
+    "not_compact": 4,
+    "not_surrounded": 2
+   }
+  },
+  {
+   "id": "426_3677",
+   "bbox": [
+    -111.79429,
+    33.229402,
+    -111.783477,
+    33.238489
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    426,
+    3677
+   ],
+   "file": "426_3677.json",
+   "holes": 250,
+   "confirmed": 193,
+   "not_water": 57,
+   "community": 0,
+   "density_ppm2": 13.9,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "touches_window": 1,
+    "not_compact": 2,
+    "too_large": 2
+   }
+  },
+  {
+   "id": "426_3678",
+   "bbox": [
+    -111.794371,
+    33.238421,
+    -111.783557,
+    33.247508
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    426,
+    3678
+   ],
+   "file": "426_3678.json",
+   "holes": 101,
+   "confirmed": 64,
+   "not_water": 37,
+   "community": 1,
+   "density_ppm2": 12.0,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 8,
+    "not_compact": 2,
+    "elevated_surface": 1,
+    "not_surrounded": 2,
+    "low_density_area": 2
+   }
+  },
+  {
+   "id": "426_3679",
+   "bbox": [
+    -111.794453,
+    33.24744,
+    -111.783638,
+    33.256528
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    426,
+    3679
+   ],
+   "file": "426_3679.json",
+   "holes": 200,
+   "confirmed": 191,
+   "not_water": 9,
+   "community": 0,
+   "density_ppm2": 13.8,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "touches_window": 1,
+    "not_surrounded": 3,
+    "too_large": 1
+   }
+  },
+  {
+   "id": "426_3680",
+   "bbox": [
+    -111.794535,
+    33.256459,
+    -111.783718,
+    33.265547
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    426,
+    3680
+   ],
+   "file": "426_3680.json",
+   "holes": 172,
+   "confirmed": 158,
+   "not_water": 14,
+   "community": 0,
+   "density_ppm2": 13.1,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 2,
+    "not_compact": 4,
+    "not_surrounded": 1
+   }
+  },
+  {
+   "id": "426_3681",
+   "bbox": [
+    -111.794616,
+    33.265479,
+    -111.783799,
+    33.274566
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    426,
+    3681
+   ],
+   "file": "426_3681.json",
+   "holes": 160,
+   "confirmed": 155,
+   "not_water": 5,
+   "community": 0,
+   "density_ppm2": 12.8,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.5,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 1
+   }
+  },
+  {
+   "id": "426_3682",
+   "bbox": [
+    -111.794698,
+    33.274498,
+    -111.783879,
+    33.283585
+   ],
+   "status": "done",
+   "city": "Gilbert",
+   "tile": [
+    426,
+    3682
+   ],
+   "file": "426_3682.json",
+   "holes": 0,
+   "confirmed": 0,
+   "not_water": 0,
+   "community": 0,
+   "density_ppm2": 12.1,
+   "naip_year": null,
+   "naip_shift_m": null,
+   "rejected": {}
+  },
+  {
+   "id": "426_3683",
+   "bbox": [
+    -111.79478,
+    33.283517,
+    -111.78396,
+    33.292604
+   ],
+   "status": "done",
+   "city": "Gilbert",
+   "tile": [
+    426,
+    3683
+   ],
+   "file": "426_3683.json",
+   "holes": 7,
+   "confirmed": 7,
+   "not_water": 0,
+   "community": 0,
+   "density_ppm2": 12.2,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.5,
+    0.0
+   ],
+   "rejected": {}
+  },
+  {
+   "id": "426_3684",
+   "bbox": [
+    -111.794862,
+    33.292536,
+    -111.784041,
+    33.301623
+   ],
+   "status": "done",
+   "city": "Gilbert",
+   "tile": [
+    426,
+    3684
+   ],
+   "file": "426_3684.json",
+   "holes": 224,
+   "confirmed": 220,
+   "not_water": 4,
+   "community": 0,
+   "density_ppm2": 13.5,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {}
+  },
+  {
+   "id": "426_3685",
+   "bbox": [
+    -111.794944,
+    33.301555,
+    -111.784121,
+    33.310642
+   ],
+   "status": "done",
+   "city": "Gilbert",
+   "tile": [
+    426,
+    3685
+   ],
+   "file": "426_3685.json",
+   "holes": 122,
+   "confirmed": 118,
+   "not_water": 4,
+   "community": 0,
+   "density_ppm2": 14.0,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
     0.0
    ],
    "rejected": {}
@@ -79035,6 +83466,360 @@
    "rejected": {
     "outside_city": 1
    }
+  },
+  {
+   "id": "427_3674",
+   "bbox": [
+    -111.783316,
+    33.202412,
+    -111.772507,
+    33.211499
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    427,
+    3674
+   ],
+   "file": "427_3674.json",
+   "holes": 38,
+   "confirmed": 37,
+   "not_water": 1,
+   "community": 0,
+   "density_ppm2": 12.4,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 1
+   }
+  },
+  {
+   "id": "427_3675",
+   "bbox": [
+    -111.783396,
+    33.211432,
+    -111.772586,
+    33.220518
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    427,
+    3675
+   ],
+   "file": "427_3675.json",
+   "holes": 66,
+   "confirmed": 59,
+   "not_water": 7,
+   "community": 2,
+   "density_ppm2": 12.3,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 4
+   }
+  },
+  {
+   "id": "427_3676",
+   "bbox": [
+    -111.783477,
+    33.220451,
+    -111.772666,
+    33.229537
+   ],
+   "status": "done",
+   "city": "unincorporated",
+   "tile": [
+    427,
+    3676
+   ],
+   "file": "427_3676.json",
+   "holes": 301,
+   "confirmed": 298,
+   "not_water": 3,
+   "community": 2,
+   "density_ppm2": 14.0,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 1,
+    "too_large": 1
+   }
+  },
+  {
+   "id": "427_3677",
+   "bbox": [
+    -111.783557,
+    33.22947,
+    -111.772745,
+    33.238556
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    427,
+    3677
+   ],
+   "file": "427_3677.json",
+   "holes": 358,
+   "confirmed": 346,
+   "not_water": 12,
+   "community": 2,
+   "density_ppm2": 15.1,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 1
+   }
+  },
+  {
+   "id": "427_3678",
+   "bbox": [
+    -111.783638,
+    33.238489,
+    -111.772824,
+    33.247576
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    427,
+    3678
+   ],
+   "file": "427_3678.json",
+   "holes": 350,
+   "confirmed": 333,
+   "not_water": 17,
+   "community": 1,
+   "density_ppm2": 14.4,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 4
+   }
+  },
+  {
+   "id": "427_3679",
+   "bbox": [
+    -111.783718,
+    33.247508,
+    -111.772904,
+    33.256595
+   ],
+   "status": "done",
+   "city": "unincorporated",
+   "tile": [
+    427,
+    3679
+   ],
+   "file": "427_3679.json",
+   "holes": 132,
+   "confirmed": 123,
+   "not_water": 9,
+   "community": 0,
+   "density_ppm2": 13.0,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 1,
+    "not_surrounded": 2
+   }
+  },
+  {
+   "id": "427_3680",
+   "bbox": [
+    -111.783799,
+    33.256528,
+    -111.772983,
+    33.265614
+   ],
+   "status": "done",
+   "city": "Chandler",
+   "tile": [
+    427,
+    3680
+   ],
+   "file": "427_3680.json",
+   "holes": 160,
+   "confirmed": 151,
+   "not_water": 9,
+   "community": 0,
+   "density_ppm2": 13.0,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.5,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 2,
+    "too_large": 8,
+    "not_surrounded": 2,
+    "touches_window": 1
+   }
+  },
+  {
+   "id": "427_3681",
+   "bbox": [
+    -111.783879,
+    33.265547,
+    -111.773063,
+    33.274633
+   ],
+   "status": "done",
+   "city": "Gilbert",
+   "tile": [
+    427,
+    3681
+   ],
+   "file": "427_3681.json",
+   "holes": 266,
+   "confirmed": 253,
+   "not_water": 13,
+   "community": 0,
+   "density_ppm2": 14.1,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.5,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 4,
+    "not_compact": 2
+   }
+  },
+  {
+   "id": "427_3682",
+   "bbox": [
+    -111.78396,
+    33.274566,
+    -111.773142,
+    33.283652
+   ],
+   "status": "done",
+   "city": "Gilbert",
+   "tile": [
+    427,
+    3682
+   ],
+   "file": "427_3682.json",
+   "holes": 2,
+   "confirmed": 1,
+   "not_water": 1,
+   "community": 0,
+   "density_ppm2": 12.0,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    -4.0,
+    -4.0
+   ],
+   "rejected": {
+    "too_large": 2,
+    "not_compact": 4
+   }
+  },
+  {
+   "id": "427_3683",
+   "bbox": [
+    -111.784041,
+    33.283585,
+    -111.773222,
+    33.292671
+   ],
+   "status": "done",
+   "city": "unincorporated",
+   "tile": [
+    427,
+    3683
+   ],
+   "file": "427_3683.json",
+   "holes": 23,
+   "confirmed": 20,
+   "not_water": 3,
+   "community": 0,
+   "density_ppm2": 12.0,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.5,
+    0.0
+   ],
+   "rejected": {
+    "too_large": 1,
+    "not_compact": 9
+   }
+  },
+  {
+   "id": "427_3684",
+   "bbox": [
+    -111.784121,
+    33.292604,
+    -111.773301,
+    33.30169
+   ],
+   "status": "done",
+   "city": "Gilbert",
+   "tile": [
+    427,
+    3684
+   ],
+   "file": "427_3684.json",
+   "holes": 454,
+   "confirmed": 438,
+   "not_water": 16,
+   "community": 2,
+   "density_ppm2": 15.1,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {
+    "not_compact": 3
+   }
+  },
+  {
+   "id": "427_3685",
+   "bbox": [
+    -111.784202,
+    33.301623,
+    -111.773381,
+    33.31071
+   ],
+   "status": "done",
+   "city": "unincorporated",
+   "tile": [
+    427,
+    3685
+   ],
+   "file": "427_3685.json",
+   "holes": 156,
+   "confirmed": 148,
+   "not_water": 8,
+   "community": 0,
+   "density_ppm2": 13.4,
+   "naip_year": 2025,
+   "naip_shift_m": [
+    0.0,
+    0.0
+   ],
+   "rejected": {}
   },
   {
    "id": "427_3686",
