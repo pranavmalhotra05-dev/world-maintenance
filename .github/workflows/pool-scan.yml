@@ -48,6 +48,8 @@ jobs:
           gh release download pool-scan-bundle -p bundle.tar.gz -R "${{ github.repository }}"
           tar xzf bundle.tar.gz -C usa/_cache/lidar_water && rm bundle.tar.gz
           gh release download pool-scan-bundle -p scottsdale_boundary.geojson -R "${{ github.repository }}" -O usa/_cache/lidar_water/boundary.geojson
+          # a newer slice plan (re-runs of missed tiles) replaces the one inside the bundle when present
+          gh release download pool-scan-bundle -p cloud_plan.json -R "${{ github.repository }}" -O usa/_cache/lidar_water/cloud_plan.json --clobber || true
       - name: Scan slice ${{ matrix.shard }} (two workers)
         run: |
           python -u -W ignore usa/cloud_scan.py shard --shard ${{ matrix.shard }} --sub 0 --subs 2 > w0.log 2>&1 &

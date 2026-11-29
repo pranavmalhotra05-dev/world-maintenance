@@ -71,6 +71,9 @@ def shard(i, sub, subs, out, deadline):
             print(f"shard {i}.{sub}: deadline reached after {k} tiles", flush=True); break
         if (L.OUT / f"{tx}_{ty}.json").exists():
             continue
+        if not need[k]:                                  # no LiDAR unit with buildings: an empty `only` would fetch the whole metro
+            print(f"  tile {tx}_{ty} [{k + 1}/{len(mine)}] no units, skipped", flush=True)
+            continue
         try:
             L.fetch(threads=12, only=need[k])
             idx = private_index()
