@@ -83,6 +83,9 @@ AZ_NAMES = {"tucson": "Tucson", "yuma": "Yuma", "prescott": "Prescott", "flagsta
             "wickenburg": "Wickenburg", "globe": "Globe", "winslow": "Winslow", "benson": "Benson",
             "sedona": "Sedona and Village of Oak Creek", "rio_verde": "Rio Verde", "page": "Page"}
 GOOD_DENSITY = 8.0            # points/m2 at which 0.5 m cells work; sparser surveys are gridded at 1 m
+# National Map LAZ-only projects are served from rockyweb.usgs.gov, which (Nov 2026) answers scripted downloads with a
+# browser challenge page; we do not work around that, so LAZ-only projects are listed but not used unless this is set.
+ALLOW_LAZ = False
 
 
 def aca():
@@ -118,7 +121,8 @@ def az_parts(slug):
 
 def use_part(slug, part):
     """Select one LiDAR part of an Arizona area: its cache dir, project and cell size."""
-    global AREA, AC, ACA, OUT, UNITS, ANC
+    global AREA, AC, ACA, OUT, UNITS, ANC, UNIT_DEPTH
+    UNIT_DEPTH = part.get("unit_depth", 8)          # EPT depth giving <= ~700 m work units for this project's cube
     AREA, ACA = slug, CACHE / slug
     AC = ACA / part["project"]
     UNITS, ANC = AC / "units", AC / "anc"          # unit rasters are per project (unit ids differ between projects)
@@ -447,7 +451,7 @@ def prep_az(slug):
         cands.append({"project": n, "source": "ept", "year": project_year(n), "share": round(share, 4), "density": round(dens, 1),
                       "poly": transform(lambda a, b, z=None: to_utm.transform(a, b), pg.intersection(g))})
     lz = {}
-    for i in tnm_products((W, S, E, N)):
+    for i in (tnm_products((W, S, E, N)) if ALLOW_LAZ else []):
         m = re.search(r"/Projects/([^/]+)/(?:([^/]+)/)?LAZ/", i.get("downloadURL", ""))
         bb = i.get("boundingBox") or {}
         if not m or not bb or not i["downloadURL"].lower().endswith((".laz", ".la")):
@@ -501,6 +505,8 @@ def prep_az(slug):
         part["tiles"] = len(ts)
         parts.append(part)
         if (pdir / "units.json").exists():
+            if c["source"] == "ept":
+                part["unit_depth"] = json.load(open(pdir / "units.json")).get("depth", 8)
             continue
         bld = np.load(of, allow_pickle=True)["wkb"]
         cents = np.array([wkb.loads(b).representative_point().coords[0] for b in bld])
@@ -508,8 +514,15 @@ def prep_az(slug):
         bx, by = to3857.transform(cents[:, 0], cents[:, 1])
         bx, by = np.asarray(bx), np.asarray(by)
         if c["source"] == "ept":
+            global UNIT_DEPTH
             set_project(c["project"], c["density"])
             root = get(f"{EPT}/ept.json", timeout=60).json()["bounds"]
+            # a work unit must stay small (~600 m) whatever the size of the project's EPT cube: big cubes need deeper units,
+            # else one unit holds tens of millions of points and a cloud runner runs out of memory
+            UNIT_DEPTH = 8
+            while (root[3] - root[0]) / 2 ** UNIT_DEPTH * math.cos(math.radians((S + N) / 2)) > 700:
+                UNIT_DEPTH += 1
+            part["unit_depth"] = UNIT_DEPTH
             found, sub = hier_walk(root, tm.bounds, "0-0-0-0", stop_depth=UNIT_DEPTH + 1)
             json.dump({"root": root, "nodes": found, "sub": sub}, open(pdir / "hierarchy.json", "w"))
             s_ = 2 ** UNIT_DEPTH; w = (root[3] - root[0]) / s_; h = (root[4] - root[1]) / s_
